@@ -1,0 +1,691 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  
+      data-theme-mode="auto"
+  >
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_ex15nbittbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'https://yileina.cyou';window.REIMU_CONFIG.relative = '/';</script>
+  <title>
+    物理空间实验室 0.33 上手：21 个页面、60 个知识点，从晶格一路走到期末模拟 | YiLieNan の 小屋
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_ex15nbittbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+    <meta name="description" content="九月写过一篇上手教程，那时候它还只是几个能转的模型。这两个月它被反复改：版本从 0.3 走到 0.33，导航里现在有 21 个页面，题库 234 道，课堂笔记里的 60 个知识点全部挂了上来，还多了期末模拟和会追问的 AI 学伴。 这篇按”第一次打开该怎么用”重写一遍，当新版说明书用。 地址不变：https:&#x2F;&#x2F;yileina.cyou&#x2F;physics&#x2F;，博客工具箱里也有入口。纯本地运行，不用注册">
+<meta property="og:type" content="article">
+<meta property="og:title" content="物理空间实验室 0.33 上手：21 个页面、60 个知识点，从晶格一路走到期末模拟">
+<meta property="og:url" content="https://yileina.cyou/2026/12/13/%E7%89%A9%E7%90%86%E7%A9%BA%E9%97%B4%E5%AE%9E%E9%AA%8C%E5%AE%A4033%E4%B8%8A%E6%89%8B/index.html">
+<meta property="og:site_name" content="YiLieNan の 小屋">
+<meta property="og:description" content="九月写过一篇上手教程，那时候它还只是几个能转的模型。这两个月它被反复改：版本从 0.3 走到 0.33，导航里现在有 21 个页面，题库 234 道，课堂笔记里的 60 个知识点全部挂了上来，还多了期末模拟和会追问的 AI 学伴。 这篇按”第一次打开该怎么用”重写一遍，当新版说明书用。 地址不变：https:&#x2F;&#x2F;yileina.cyou&#x2F;physics&#x2F;，博客工具箱里也有入口。纯本地运行，不用注册">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-13T15:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T13:46:48.000Z">
+<meta property="article:author" content="YiLieNan">
+<meta property="article:tag" content="固体物理">
+<meta property="article:tag" content="工具">
+<meta property="article:tag" content="教程">
+<meta name="twitter:card" content="summary">
+      <meta name="keywords" content="博客,技术,学习,编程,伊蕾娜">
+    <link rel="alternate" href="/atom.xml" title="YiLieNan の 小屋" type="application/atom+xml">
+    <link rel="shortcut icon" href="/images/elaina-avatar.webp">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/lib/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/lib/@reimujs/aos@0.1.2/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/ysyx-column.css?v=20261213"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"></head>
+
+  <body>
+      <link rel="stylesheet" href="/css/mobile-optimize.css?v=20261215"><link rel="stylesheet" href="/css/liquid-glass.css?v=20261214"><link rel="stylesheet" href="/css/liquid-type.css?v=20261032"><link rel="stylesheet" href="/css/modern-refresh.css?v=20261213"><link rel="stylesheet" href="/css/mobile-v2.css?v=20261216"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"YiLieNan の 小屋","description":"YiLieNan 的个人博客，记录学习与生活","url":"https://yileina.cyou"}</script>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+            <div class="main-nav-icon icon ">
+                  &#xf015;
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/tags/">
+            <div class="main-nav-icon icon ">
+                  &#xf002;
+            </div>
+          <span class="main-nav-link">搜索</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/categories/%E5%AD%A6%E4%B9%A0/">
+            <div class="main-nav-icon icon ">
+                  &#xf19d;
+            </div>
+          <span class="main-nav-link">学习</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/ysyx/">
+            <div class="main-nav-icon icon ">
+                  &#xf2db;
+            </div>
+          <span class="main-nav-link">一生一芯</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/categories/%E6%97%A5%E5%B8%B8/">
+            <div class="main-nav-icon icon ">
+                  &#xf0e7;
+            </div>
+          <span class="main-nav-link">日常</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about/">
+            <div class="main-nav-icon icon ">
+                  &#xf007;
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/intro/">
+            <div class="main-nav-icon icon ">
+                  &#xf2b9;
+            </div>
+          <span class="main-nav-link">介绍</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/friend/">
+            <div class="main-nav-icon icon ">
+                  &#xf2b5;
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/tools/">
+            <div class="main-nav-icon icon ">
+                  &#xf0ad;
+            </div>
+          <span class="main-nav-link">工具箱</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+      <a id="nav-search-btn" class="nav-icon popup-trigger" title="搜索" aria-label="搜索"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+    <picture></picture>
+    <img  fetchpriority="high" src="/images/covers/cover-24.webp" alt="物理空间实验室 0.33 上手：21 个页面、60 个知识点，从晶格一路走到期末模拟">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">物理空间实验室 0.33 上手：21 个页面、60 个知识点，从晶格一路走到期末模拟</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container sticky">
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+          <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%93%E5%BC%80%EF%BC%9A%E5%85%88%E9%80%89%E4%B8%80%E6%9D%A1%E8%B7%AF%E7%BA%BF"><span class="toc-number">1.</span> <span class="toc-text">第一次打开：先选一条路线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E5%8D%8A%E7%A8%8B%EF%BC%9A%E6%8A%8A%E6%99%B6%E4%BD%93%E7%9A%84%E7%A9%BA%E9%97%B4%E7%BB%93%E6%9E%84%E6%90%AD%E8%B5%B7%E6%9D%A5"><span class="toc-number">2.</span> <span class="toc-text">前半程：把晶体的空间结构搭起来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AD%E6%AE%B5%EF%BC%9A%E7%BB%93%E5%90%88%E3%80%81%E6%8C%AF%E5%8A%A8%E5%92%8C%E7%83%AD%E5%AD%A6"><span class="toc-number">3.</span> <span class="toc-text">中段：结合、振动和热学</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E%E5%8D%8A%E7%A8%8B%EF%BC%9A%E8%83%BD%E5%B8%A6%E4%B8%8E%E5%8D%8A%E5%AF%BC%E4%BD%93"><span class="toc-number">4.</span> <span class="toc-text">后半程：能带与半导体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%94%E8%AE%B0%E5%AF%B9%E7%85%A7%EF%BC%9A60-%E4%B8%AA%E7%9F%A5%E8%AF%86%E7%82%B9%EF%BC%8C%E5%8A%A8%E6%89%8B%E6%89%8D%E7%AE%97%E6%95%B0"><span class="toc-number">5.</span> <span class="toc-text">笔记对照：60 个知识点，动手才算数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%9F%E6%9C%AB%E6%A8%A1%E6%8B%9F%E4%B8%8E%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95"><span class="toc-number">6.</span> <span class="toc-text">期末模拟与学习记录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E5%AD%A6%E4%BC%B4%EF%BC%9A%E9%BB%98%E8%AE%A4%E5%8F%AA%E8%BF%BD%E9%97%AE%EF%BC%8C%E4%B8%8D%E7%9B%B4%E6%8E%A5%E7%BB%99%E7%AD%94%E6%A1%88"><span class="toc-number">7.</span> <span class="toc-text">AI 学伴：默认只追问，不直接给答案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%8B%E6%9C%BA%E4%B8%8A%E6%80%8E%E4%B9%88%E7%94%A8"><span class="toc-number">8.</span> <span class="toc-text">手机上怎么用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E9%83%BD%E5%9C%A8%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84%E6%B5%8F%E8%A7%88%E5%99%A8%E9%87%8C"><span class="toc-number">9.</span> <span class="toc-text">数据都在你自己的浏览器里</span></a></li></ol>
+</div>
+</div>
+          <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/elaina-avatar.webp" data-sizes="auto" alt="YiLieNan" class="lazyload">
+  <div class="sidebar-author-name">YiLieNan</div>
+  <div class="sidebar-description">YiLieNan 的个人博客，记录学习与生活</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">14</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">2</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">21</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/YiLieNan itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/3546923170532238 itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-rss sidebar-social-icon">
+      <a href=/atom.xml itemprop="url" target="_blank" aria-label="rss" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf015;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/tags/" aria-label="搜索"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf002;
+          </div>
+        <div class="sidebar-menu-link">搜索</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/categories/%E5%AD%A6%E4%B9%A0/" aria-label="学习"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf19d;
+          </div>
+        <div class="sidebar-menu-link">学习</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/ysyx/" aria-label="一生一芯"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf2db;
+          </div>
+        <div class="sidebar-menu-link">一生一芯</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/categories/%E6%97%A5%E5%B8%B8/" aria-label="日常"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf0e7;
+          </div>
+        <div class="sidebar-menu-link">日常</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about/" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf007;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/intro/" aria-label="介绍"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf2b9;
+          </div>
+        <div class="sidebar-menu-link">介绍</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend/" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf2b5;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/tools/" aria-label="工具箱"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf0ad;
+          </div>
+        <div class="sidebar-menu-link">工具箱</div>
+      </div>
+</div>
+</div>
+          <div class="sidebar-btn-wrapper" style="position:static">
+            <div class="sidebar-toc-btn current"></div>
+            <div class="sidebar-common-btn"></div>
+          </div>
+    </div>
+  </div>
+  <div class="sidebar-widget">
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><article id="post-物理空间实验室033上手" class="h-entry article" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <span class="article-date-link icon-calendar" data-aos="zoom-in">
+    <time datetime="2026-12-13T15:30:00.000Z" itemprop="datePublished">2026-12-13</time>
+    <time style="display: none;" id="post-update-time">2026-12-13</time>
+  </span>
+</div>
+
+    </div>
+    
+    <div class="hr-line"></div>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+        <p>九月写过一篇上手教程，那时候它还只是几个能转的模型。这两个月它被反复改：版本从 0.3 走到 0.33，导航里现在有 21 个页面，题库 234 道，课堂笔记里的 60 个知识点全部挂了上来，还多了期末模拟和会追问的 AI 学伴。</p>
+<p>这篇按”第一次打开该怎么用”重写一遍，当新版说明书用。</p>
+<p>地址不变：<a href="https://yileina.cyou/physics/">https://yileina.cyou/physics/</a>，博客工具箱里也有入口。纯本地运行，不用注册登录，学习进度存在你自己的浏览器里。</p>
+<h2 id="第一次打开：先选一条路线"><a href="#第一次打开：先选一条路线" class="headerlink" title="第一次打开：先选一条路线"></a>第一次打开：先选一条路线</h2><p>首次进入会弹「三步上手」：先预测、动手验证、追踪掌握。点「开始 5 分钟导览」会带你走六站——晶格 → 原胞 → 晶向 → 倒格子 → 笔记 → 记录。每一站都要真的拖过画布、改过控件或者答过题才会打勾，点「下一站」自动跳页，跑到别的页面会提示你回去。</p>
+<p>不想被带着走，就关掉弹窗进「学习指南」页。那里有三条路线：5 分钟入门、跟着课程的章节路线、错题复习，底下还有全部页面的地图。</p>
+<p>首页左边是模块卡，每张标着概念数、预计时间和「推荐下一步」；右边是「今日挑战」，按你的掌握度挑一道没做过的题，答完自动换一道加餐。首页顶部那行「概念掌握 0 &#x2F; 206」是全站拆出来的概念总数，会随着答题实时变。</p>
+<h2 id="前半程：把晶体的空间结构搭起来"><a href="#前半程：把晶体的空间结构搭起来" class="headerlink" title="前半程：把晶体的空间结构搭起来"></a>前半程：把晶体的空间结构搭起来</h2><p><strong>晶格与倒格子</strong>是核心页，建议从这里开始。左边选 8 种结构：SC、BCC、FCC、HCP，加上 NaCl、CsCl、金刚石、闪锌矿这些双原子的，两种原子分色画。画布按住拖动旋转，Ctrl + 滚轮缩放（普通滚轮留给页面滚动）。</p>
+<p>值得专门玩的几个点：</p>
+<ul>
+<li><strong>分层视图</strong>配合堆叠预览：SC 是 AAAA，BCC 沿 [001] 是 ABAB，FCC 沿 [111] 是 ABCABC，ABC 三种位置在画布上直接标出来；</li>
+<li><strong>原胞与基矢</strong>开关打开后，常规晶胞实线、原胞虚线同时看，旁边的结构档案实时给出原子数、配位数、堆积因子和最近邻距离；</li>
+<li><strong>倒格子视图</strong>里可以点一个倒格点 G，或者按 (100)&#x2F;(110)&#x2F;(111)&#x2F;(200)，右栏直接读出 |G|、面间距 d &#x3D; 2π&#x2F;|G|，以及 R·G&#x2F;2π 是不是整数；</li>
+<li>画布上方有四步任务清单，做一道预测、拖一次滑块、切一个视图、答对一题，会自动打勾。</li>
+</ul>
+<p><strong>原胞手术台</strong>解决”原胞和晶胞到底差在哪”：换三根基矢去数格点，看同一套点阵能圈出多少种原胞、体积为什么一样；维格纳–赛茨原胞可以一层层往外切，看它怎么从中垂面围出来。</p>
+<p><strong>晶向与晶面</strong>是练手的地方：点两个格点读出晶向指数，调三个截距看密勒指数怎么”取倒数、通分、不约分”，切到等效族看 ⟨100⟩、{110} 这些族里有几个等价方向，还能数一个晶面上有多少个原子。最后有个看图报数的小闯关。</p>
+<p><strong>倒格子与傅里叶</strong>用三幕回答”倒格子是正格子的傅里叶变换”这句话：先调纯音的幅度看合成波，再把信号绕到圆上看质心什么时候飞离圆心，最后从波过渡到倒格子。<strong>衍射与布拉格</strong>则是反过来用：选结构、调波长和晶格常数、转 θ，只有满足 nλ &#x3D; 2d·sinθ 的角度才出亮线，右边的粉末谱和消光规律一起对照。</p>
+<p><strong>晶系与布拉维</strong>是速查页：七大晶系的参数关系、特征对称和实例，14 种布拉维格子，页顶还收集了立方体的 24 个转动对称操作，加中心反演一共 48 个。</p>
+<h2 id="中段：结合、振动和热学"><a href="#中段：结合、振动和热学" class="headerlink" title="中段：结合、振动和热学"></a>中段：结合、振动和热学</h2><p><strong>固体的结合</strong>把”晶体为什么抱成一团”拆成能动手的几步：在势能井里拖原子看吸引和排斥怎么平衡，把离子晶体拆成两套子格看套构，亲手把马德隆常数一层层加出来（数值和文献值六位一致），再看库仑项加排斥项怎么得到结合能。</p>
+<p><strong>晶格振动</strong>对应笔记第三章：把 q 和 q + 2π&#x2F;a 两列波叠在同一排原子上，把链弯成环收集分立的波数，给单原子链和双原子链通上驱动看哪些频率传得过去，拖动双原子链的色散看两种原子各自动多少，点原子数出原胞再数 3n 支。页面里还有”七步推色散”，一步一步自己推一遍。</p>
+<p><strong>声子与热学性质</strong>接着往下走：给格波抽样数声子、拖频率窗口数模式密度、把德拜、爱因斯坦和一条真实链的热容画在一起比、拖两个声子相撞看倒逆过程、调平均自由程看热传导，还能在 Morse 势里数值解薛定谔方程看热膨胀——换成抛物线势，膨胀就消失了。</p>
+<p><strong>指数与复指数</strong>是数学补丁页：用旋转和衰减理解 e^x 和 e^iθ，后面看 Bloch 波、格波都靠这个直觉。</p>
+<h2 id="后半程：能带与半导体"><a href="#后半程：能带与半导体" class="headerlink" title="后半程：能带与半导体"></a>后半程：能带与半导体</h2><p><strong>能带入门</strong>先建立直觉：分立能级怎么展宽成带、电子怎么往上填。<strong>能带理论</strong>是重头戏，按笔记第四章组织：关掉三道近似闸门把 10²³ 个粒子化成一个电子的方程，拖相位点看相邻原胞只差一个 e^(ika)，拿三种候选函数去判定器里找 k，把周期势调强看抛物线在区边界被拉开 2|V₁| 的禁带，把原子数从 1 拉到 200 看能级摊成一个带，拖费米能级看 k 空间里的费米面长出来。页里还有六步”推导闯关”，每一步三个选项，选错会解释原因并记为待复习，选项顺序按步轮换，靠”总选第一个”过不了关。</p>
+<p><strong>半导体</strong>对应笔记第五章：换材料看导体、绝缘体、半导体两条带里各有多少电子和电阻率，拿不同波长的光子打上去找本征吸收限，关掉声子看电子卡在直接带隙还是间接带隙，调带隙看 LED 换颜色，在紧束缚带上拖 k 读出有效质量让四种电子赛跑，掺施主受主再调温度看电离比例。</p>
+<p><strong>公式实验台</strong>是随手玩的地方：用傅里叶合成把一堆谐波叠成方波，看项数加上去以后边角怎么收敛。</p>
+<p><strong>CIF 查看器</strong>是这次新加的：左侧可以直接上传 <code>.cif</code> 文件、粘贴内容，或者点内置示例（比如 NaCl）。它按标准 CIF v1.1 解析晶胞参数、原子分数坐标和对称操作，零硬编码，解析完用 Canvas 画成 3D，拖动旋转、Ctrl + 滚轮缩放。想验证课上给的晶体结构，直接把文件丢进去看就行。</p>
+<h2 id="笔记对照：60-个知识点，动手才算数"><a href="#笔记对照：60-个知识点，动手才算数" class="headerlink" title="笔记对照：60 个知识点，动手才算数"></a>笔记对照：60 个知识点，动手才算数</h2><p>这是我觉得最有用的一页。48 页课堂笔记被拆成 60 个知识点，每条登记了页码、一句话要点、该去哪个页面做什么实验、以及对应的题目。</p>
+<p>状态分两种：<strong>已动手</strong>只认你真的在对应实验的控件或画布上操作过，光点进页面不算；<strong>已掌握</strong>取题库里最近一次的答题结果。五章的知识点现在全部上线，页顶显示”已动手 0 · 已掌握 0 &#x2F; 60”，按章展开可以看到每条卡在哪一步。</p>
+<h2 id="期末模拟与学习记录"><a href="#期末模拟与学习记录" class="headerlink" title="期末模拟与学习记录"></a>期末模拟与学习记录</h2><p><strong>期末模拟</strong>按 2023–2024 固体物理期末真题做了一套：28 道题、100 分、120 分钟，其中 25 道客观（选择、填空、判断、多选）加 3 道主观（证明、综合应用）。计时条吸顶，交卷后客观题和综合应用自动判分（70 分），证明题对照步骤自己打 0–30 分。每题给解析和”去对应实验”的链接，右侧按晶体结构、结合、振动、能带、半导体统计考点分值，方便看哪块最该补。</p>
+<p><strong>学习记录</strong>页汇总所有答题历史和概念掌握度，最近答错的题会自动进”错题本”，按概念分组，可以只练某一类，逐题重做、看解析、跳去实验验证，答对一次就移出。记录可以导出成 JSON 备份，也能把备份导入合并——答题按时间取新、日志去重、动手记录合并，换电脑或者清了浏览器都不至于全丢。</p>
+<h2 id="AI-学伴：默认只追问，不直接给答案"><a href="#AI-学伴：默认只追问，不直接给答案" class="headerlink" title="AI 学伴：默认只追问，不直接给答案"></a>AI 学伴：默认只追问，不直接给答案</h2><p>右上角「AI 学伴」是一个可以拖动、缩放的浮窗，位置和大小会记住，桌面在右下角，手机停在底部操作条上方，看画布和问题可以同时进行。</p>
+<p>它默认是苏格拉底式：先用大白话接住你的话，再只问一个小问题；答不上就拆成二选一或者给个生活类比，连续两轮才给结论。回答限定在 120 字内，不用 Markdown，术语第一次出现就用大白话解释。不想被追问，可以在设置里一键切「直讲」，标题旁的徽章会显示当前模式。输入框上方还有五个快捷回话：不知道、再提示一点、换个说法、举个例子、直接告诉我。</p>
+<p>对话默认只存在本机，最近 40 条，刷新还能接着聊；发请求只带最近 6 条。要接自己的模型，在设置里填 API Key——Key 永远只存在本机，不会跟着云同步走。预设里已经填好智谱、DeepSeek、通义千问、Kimi 和 OpenRouter 免费模型的当前型号。</p>
+<p>「云同步」是可选的，用学习码而不是账号：打开后只同步答题记录和新手任务，每道题取较新的一次，日志按时间戳去重，API Key 不同步。</p>
+<h2 id="手机上怎么用"><a href="#手机上怎么用" class="headerlink" title="手机上怎么用"></a>手机上怎么用</h2><p>手机上导航收成左侧抽屉，进页面先看到画布和模式页签，参数、读数、题目收进底部固定的四个入口，点开从底部滑出抽屉，按住顶部横条往下滑就能关。</p>
+<p>实验页竖屏时可以点「横屏看大图」，真的全屏并尝试锁横屏，画布立刻大一倍；横屏时画布按高度铺满。题目浮窗、AI 浮窗在手机上都会避开底部操作条，弹出软键盘时会跟着上移，输入框用 16px，不会触发 iOS 整页放大。</p>
+<h2 id="数据都在你自己的浏览器里"><a href="#数据都在你自己的浏览器里" class="headerlink" title="数据都在你自己的浏览器里"></a>数据都在你自己的浏览器里</h2><p>没有账号系统，学习进度、答题记录、笔记动手记录都存在 localStorage。想带走就用「学习记录」页的导出备份，换设备再导入。云同步是额外的可选项，只同步学习进度，不同步 Key。</p>
+<p>最后说一句：这仍然是个教学原型，不是专业晶体软件，画布里的长度经过视觉归一化，像素距离不能当纳米用。但它现在已经能把”公式—空间结构—动态过程—参数实验—学习反馈”串成一条线，跟着学习指南走一遍，比对着笔记干看要快得多。</p>
+
+    </div>
+    <footer class="article-footer">
+        <a class="article-category-link" href="/categories/%E5%AD%A6%E4%B9%A0/" title="学习" data-aos="zoom-in">学习</a>
+
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86/" rel="tag" title="固体物理">固体物理</a></li><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/%E5%B7%A5%E5%85%B7/" rel="tag" title="工具">工具</a></li><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/%E6%95%99%E7%A8%8B/" rel="tag" title="教程">教程</a></li></ul>
+
+    </footer>
+  </div>
+    <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+    <div class="article-nav-link-wrap right">
+        <img data-src="/images/covers/cover-13.webp" data-sizes="auto" alt="竞赛雷达：找比赛这件事，终于能一屏看完了" class="lazyload">
+      <a href="/2026/11/13/%E7%AB%9E%E8%B5%9B%E9%9B%B7%E8%BE%BE/" aria-label="后一篇: 竞赛雷达：找比赛这件事，终于能一屏看完了"  title="后一篇: 竞赛雷达：找比赛这件事，终于能一屏看完了"></a>
+      <div class="article-nav-caption">后一篇</div>
+      <h3 class="article-nav-title">
+          竞赛雷达：找比赛这件事，终于能一屏看完了
+      </h3>
+    </div>
+  </nav>
+
+</article>
+
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep rotate"></span>
+      YiLieNan
+    </div>
+      <div>
+        基于&nbsp;<a href="https://hexo.io/" rel="noopener nofollow noreferrer" target="_blank">Hexo</a>&nbsp;
+        Theme.<a href="https://github.com/D-Sketon/hexo-theme-reimu" rel="noopener nofollow noreferrer" target="_blank">Reimu</a>
+      </div>
+      <div>
+        <span class="icon-brush"></span>
+        14k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        00:58
+      </div>
+      <div class="footer-beian">
+        <a target="_blank" rel="noopener nofollow noreferrer" href="https://beian.miit.gov.cn">鲁ICP备2026058965号-1</a>
+      </div>
+      <div class="footer-beian">
+        <img style="object-fit: contain;margin-right: 2px;" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAWCAMAAAD3n0w0AAAC4lBMVEUAAAD+/ODz6Kr//+PYrn3x167oxnyaaVzhs2ifaFXbrGLkvFnpyF7v2X/kwm3cp1nhsGfqw3rZqG3ntVzjrFPt3oDjvGnfr2fbnFGti3q0lH7ktoLep1zdqVPryXn9v1T4znr/74bnvGz034v+2I/ktoDz6ZLkwY/Dfz7buoftzYbq2IPr0pjs3bLv6KPRrnbKhFv79ND488n/+dDZr4Lx38f/+cH/95f42oL7/97s2Y3++uzw1rvTk3ABAW0AAHnqxl7ktV3/0ljksE7XPiDWHRfOAAJrdodyeIKUj4EAAIAABHfyy24GA2ftzWYAAGPpwWD/217syVuTeFrqvVnmuVnrwFfislP+xVLnwFHpuFDVkEbdmkXysETeoETpgj7ThT3XdTg5FDjdhTXWZTDaTCm7TCbSOSDUIRnJJxPQFg2Ej5kcPpdyhZSptJEACJFpfo4AG44XMInFvYfTvIejmYS9un7FrnwAEHp8enny2HjWwHjKtnhcX3jYzHeNhnfu2HWUjHX34nSsonPz5HLNwnHu1HD70m9WTm//723pym3x02ndtmn/0mbnxGa0o2ZeWWbwzWT8zGT/4mPqymLtwmJuYmLvymH/vmB5ZGC9kF4MAF3ru1zmu1zou1mnjVn4xFjYnli0mVi5i1jiqVfyyVbmtlbXkVNUOFPlvFLNrFKjfVLjwFHuvlBgHlDsuU9ONU9ODk7/2E02Gk3gpEzcpEzpsUvjqkralkqEaUr/tUnorkngjkf7n0bXikb6xERCJETemEPckUG1gD/ooD3Ulj3jkz3TZT3WjjzOeDqBWDr3pDnglTlMADnbbTf2gjbkbzaTYDZpAjbplzTtcTTEazPXXzOeXzDscS3MPi38jizJWSrVSCrrXynzfCjVdCjZRyjTQCbFUiTlYCPLPSHVNCHwXh7iRh7GPh3PLBr9LRTRDBG/ABG2ABCxDg7BDAvUAwv9KwrEGArTBAjZAAbJAAJ7jjdaAAAAPnRSTlMACEIarGn7+/n39fTw7Ozr5+bl5OTh4NvS0cvHxsbEw8G+vLqysaufnJiVk4yDfG9dXFpMSEFBNTApJyEcFLSeMvYAAAFySURBVBjTYsAHmFmlJFmZUYTMWDivn9q5mp3FGCHGOCvp4tXHN3qakxYzwrUqbAi+9zk91W1v3goVqKglx+YJtzIyXj7Iej/D/YCgFVjQvNFr/rMPT11fp3+9W2ZXbwESs5H39D78/Iuri4urm0udXaWiNVBQ/3Sp16LzbrePrtmTdaXVztNJFyioebk8f9r+tBcpief2TZ5pXxyrDhQUSvbJsUuLv/Pk2sMLx32Lqs6IAwUB4zq5K9f+7ceUR4nxr97YFUQkiAEFVeMmlRSeffcpMzP15qWKmvZwLaCg9KElvdne/v4b1832tfcIdNwuBxRkW7j8mE91sHv/qtoOj6lHYpx5gYJGK7dG318QuCki1qnTKTk6PIgJ5HpDnsiEE35znOdN7I7Z0cUHFmMwFXBwWBbmEDA9JC60rY8fIqjc1ODoGOIcEHVwS+hcvxY1SGhqc0ctXbtt/e6woMgponqwALU10JCVEBGWUdIxwR1hAKaOh2BwM3MwAAAAAElFTkSuQmCC" alt="">
+        <a target="_blank" rel="noopener nofollow noreferrer" href="https://beian.mps.gov.cn/#/query/webSearch?code=37011302000586">鲁公网安备37011302000586号</a>
+      </div>
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">总访问量&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">总访客量&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+        <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%89%93%E5%BC%80%EF%BC%9A%E5%85%88%E9%80%89%E4%B8%80%E6%9D%A1%E8%B7%AF%E7%BA%BF"><span class="toc-number">1.</span> <span class="toc-text">第一次打开：先选一条路线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%89%8D%E5%8D%8A%E7%A8%8B%EF%BC%9A%E6%8A%8A%E6%99%B6%E4%BD%93%E7%9A%84%E7%A9%BA%E9%97%B4%E7%BB%93%E6%9E%84%E6%90%AD%E8%B5%B7%E6%9D%A5"><span class="toc-number">2.</span> <span class="toc-text">前半程：把晶体的空间结构搭起来</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%AD%E6%AE%B5%EF%BC%9A%E7%BB%93%E5%90%88%E3%80%81%E6%8C%AF%E5%8A%A8%E5%92%8C%E7%83%AD%E5%AD%A6"><span class="toc-number">3.</span> <span class="toc-text">中段：结合、振动和热学</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8E%E5%8D%8A%E7%A8%8B%EF%BC%9A%E8%83%BD%E5%B8%A6%E4%B8%8E%E5%8D%8A%E5%AF%BC%E4%BD%93"><span class="toc-number">4.</span> <span class="toc-text">后半程：能带与半导体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%94%E8%AE%B0%E5%AF%B9%E7%85%A7%EF%BC%9A60-%E4%B8%AA%E7%9F%A5%E8%AF%86%E7%82%B9%EF%BC%8C%E5%8A%A8%E6%89%8B%E6%89%8D%E7%AE%97%E6%95%B0"><span class="toc-number">5.</span> <span class="toc-text">笔记对照：60 个知识点，动手才算数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%9F%E6%9C%AB%E6%A8%A1%E6%8B%9F%E4%B8%8E%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95"><span class="toc-number">6.</span> <span class="toc-text">期末模拟与学习记录</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#AI-%E5%AD%A6%E4%BC%B4%EF%BC%9A%E9%BB%98%E8%AE%A4%E5%8F%AA%E8%BF%BD%E9%97%AE%EF%BC%8C%E4%B8%8D%E7%9B%B4%E6%8E%A5%E7%BB%99%E7%AD%94%E6%A1%88"><span class="toc-number">7.</span> <span class="toc-text">AI 学伴：默认只追问，不直接给答案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%8B%E6%9C%BA%E4%B8%8A%E6%80%8E%E4%B9%88%E7%94%A8"><span class="toc-number">8.</span> <span class="toc-text">手机上怎么用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E9%83%BD%E5%9C%A8%E4%BD%A0%E8%87%AA%E5%B7%B1%E7%9A%84%E6%B5%8F%E8%A7%88%E5%99%A8%E9%87%8C"><span class="toc-number">9.</span> <span class="toc-text">数据都在你自己的浏览器里</span></a></li></ol>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/elaina-avatar.webp" data-sizes="auto" alt="YiLieNan" class="lazyload">
+  <div class="sidebar-author-name">YiLieNan</div>
+  <div class="sidebar-description">YiLieNan 的个人博客，记录学习与生活</div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">14</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">2</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">21</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+    <div class="icon-github sidebar-social-icon">
+      <a href=https://github.com/YiLieNan itemprop="url" target="_blank" aria-label="github" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-bilibili sidebar-social-icon">
+      <a href=https://space.bilibili.com/3546923170532238 itemprop="url" target="_blank" aria-label="bilibili" rel="noopener nofollow noreferrer"></a>
+    </div>
+    <div class="icon-rss sidebar-social-icon">
+      <a href=/atom.xml itemprop="url" target="_blank" aria-label="rss" rel="noopener nofollow noreferrer"></a>
+    </div>
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf015;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/tags/" aria-label="搜索"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf002;
+          </div>
+        <div class="sidebar-menu-link">搜索</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/categories/%E5%AD%A6%E4%B9%A0/" aria-label="学习"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf19d;
+          </div>
+        <div class="sidebar-menu-link">学习</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/ysyx/" aria-label="一生一芯"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf2db;
+          </div>
+        <div class="sidebar-menu-link">一生一芯</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/categories/%E6%97%A5%E5%B8%B8/" aria-label="日常"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf0e7;
+          </div>
+        <div class="sidebar-menu-link">日常</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about/" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf007;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/intro/" aria-label="介绍"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf2b9;
+          </div>
+        <div class="sidebar-menu-link">介绍</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend/" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf2b5;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/tools/" aria-label="工具箱"></a>
+          <div class="sidebar-menu-icon icon ">
+                &#xf0ad;
+          </div>
+        <div class="sidebar-menu-link">工具箱</div>
+      </div>
+</div>
+</div>
+  </div>
+      <div class="sidebar-btn-wrapper">
+        <div class="sidebar-toc-btn current"></div>
+        <div class="sidebar-common-btn"></div>
+      </div>
+</nav>
+
+    </div>
+      <div class="site-search">
+        <div class="reimu-popup popup">
+          <div class="reimu-search">
+            <div class="reimu-search-input-icon"></div>
+            <div id="reimu-search-input"></div>
+            <div class="popup-btn-close"></div>
+          </div>
+          <div class="reimu-results">
+            <div id="reimu-stats"></div>
+            <div id="reimu-hits"></div>
+            <div id="reimu-pagination" class="reimu-pagination"></div>
+          </div>
+          <img class="reimu-bg" src="/images/reimu.png" loading="lazy" decoding="async" fetchpriority="low"/>
+        </div>
+      </div>
+    
+<script src="/lib/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="/lib/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+  
+<script src="/js/generator_search.js" defer></script>
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="/lib/mouse-firework@0.2.0/dist/index.umd.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+  
+<script src="/lib/theme-shokax-pjax@0.0.3/dist/index.umd.js" integrity="sha384-xneY1WY8hOfUzswrE4CrYq35N4BdVcxqxwHPr9zawE&#x2F;jMSCxD+jAPU55x&#x2F;jj3wlf" crossorigin="anonymous"></script>
+
+  
+<script src="/js/pjax.js"></script>
+
+
+
+
+  
+<script src="/lib/quicklink@3.0.1/dist/quicklink.umd.js" integrity="sha384-caMDqvgav&#x2F;HWdEYQU1QRRHMLleigpL1YHAG0m371DhzfL8rRzUyOb+bEHtwlmYjD" crossorigin="anonymous"></script>
+
+  <script data-pjax>
+    window.quicklink?.listen({
+      timeout: 3000,
+      priority: true,
+      ignores: []
+    });
+  </script>
+
+<div id="lazy-script">
+  <div>
+      
+      
+      <script data-pjax>
+        window.REIMU_POST = {
+          author: "YiLieNan",
+          title: "物理空间实验室 0.33 上手：21 个页面、60 个知识点，从晶格一路走到期末模拟",
+          url: "https://yileina.cyou/2026/12/13/%E7%89%A9%E7%90%86%E7%A9%BA%E9%97%B4%E5%AE%9E%E9%AA%8C%E5%AE%A4033%E4%B8%8A%E6%89%8B/",
+          excerpt: "",
+          description: "",
+          stripContent: "九月写过一篇上手教程，那时候它还只是几个能转的模型。这两个月它被反复改：版本从 0.3 走到 0.33，导航里现在有 21 个页面，题库 234 道，课堂笔记里的 60 个知识点全部挂了上来，还多了期末模拟和会追问的 AI 学伴。 这篇按”第一次打开该怎么用”重写一遍，当新版说明书用。 地址不变：https://yileina.cyou/physics/，博客工具箱里也有入口。纯本地运行，不用注册登录，学习进度存在你自己的浏览器里。 第一次打开：先选一条路线首次进入会弹「三步上手」：先预测、动手",
+          date: "Sun Dec 13 2026 23:30:00 GMT+0800",
+          updated: "Sun Dec 13 2026 21:46:48 GMT+0800",
+          cover: "/images/covers/cover-24.webp",
+        };
+      </script>
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+<script src="/js/tabs.js" data-pjax defer></script>
+
+      <script type="module" data-pjax>
+        (async () => {
+          const PhotoSwipeLightbox = (await safeImport("/lib/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+          const initPswp = (gallery, children) => {
+            if (_$$(`${gallery} ${children}`).length > 0) {
+              new PhotoSwipeLightbox({
+                gallery,
+                children,
+                pswpModule: () => safeImport("/lib/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+              }).init();
+            }
+          }
+          const pswp = () => {
+            initPswp('.article-entry', 'a.article-gallery-item');
+            initPswp('.article-gallery', 'a.article-gallery-item');
+          }
+          pswp();
+        })();
+      </script>
+        
+
+
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.5' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+  
+<script src="/lib/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+      <script src="/js/player-drag.js?v=1784550620"></script><script src="/js/mobile-optimize.js?v=20261215"></script><script>function bindAvatar(){var a=document.querySelector(".sidebar-author");if(a){a.style.cursor="pointer";a.addEventListener("click",function(){location.href="/intro"})}}document.addEventListener("DOMContentLoaded",bindAvatar);document.addEventListener("pjax:complete",bindAvatar);</script><script src="/js/blog-comments.js?v=20261214" defer></script><script src="/js/spherical-player.js?v=20261214" defer></script><script src="/lib/gsap/gsap.min.js" defer></script><script src="/lib/gsap/ScrollTrigger.min.js" defer></script><script src="/js/elaina-motion.js?v=20261213" defer></script><script src="/js/glass-light.js?v=20261112" defer></script><script src="/js/typewriter.js?v=20261119" defer></script>
+  <!-- hexo injector body_end start --><script src="/js/elaina-bg.js?v=20261213"></script><script>(function(){var t0=Date.now();function fsHide(){var l=document.getElementById("loader");if(!l)return;l.classList.add("loading");if(Date.now()-t0>5000){var s=document.createElement("style");s.textContent="#loader{display:none!important}";document.head.appendChild(s);}}if(document.readyState==="complete"){setTimeout(fsHide,1200)}else{window.addEventListener("load",function(){setTimeout(fsHide,600)});setTimeout(fsHide,3500)}})();</script><script defer src="/js/ysyx-column-entry.js?v=20261213"></script><!-- hexo injector body_end end --></body>
+  </html>
