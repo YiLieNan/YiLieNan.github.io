@@ -70,8 +70,11 @@
   }
   .post-meta { opacity: 0.85; }
 
-  /* ---------- 3. 返回顶部按钮内 SVG 对齐 ---------- */
-  #back-to-top svg { display: block; }
+  /* ---------- 3. 主题太极返回顶部：上移避开音乐球 ---------- */
+  .sidebar-top {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    right: 16px;
+  }
 
   /* ---------- 4. 触屏无悬停，关掉悬停过渡开销 ---------- */
   .post-wrap, .post-wrapper, .tool-card, .widget-wrap {

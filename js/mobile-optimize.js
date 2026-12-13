@@ -10,11 +10,6 @@
 ;(function () {
   'use strict';
 
-  var ICON_ARROW_UP =
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
-    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
-
   function isMobile() {
     return window.innerWidth <= 767;
   }
@@ -72,39 +67,6 @@
     header.insertAdjacentElement('afterend', card);
   }
 
-  /* ---------------- 返回顶部 ---------------- */
-  function buildBackToTop() {
-    if (!isMobile()) return;
-    var old = document.getElementById('back-to-top');
-    if (old) old.remove();
-
-    var btn = document.createElement('button');
-    btn.id = 'back-to-top';
-    btn.setAttribute('aria-label', '回到顶部');
-    btn.innerHTML = ICON_ARROW_UP;
-
-    btn.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    document.body.appendChild(btn);
-
-    var ticking = false;
-    window.addEventListener(
-      'scroll',
-      function () {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          if (window.scrollY > 300) btn.classList.add('visible');
-          else btn.classList.remove('visible');
-          ticking = false;
-        });
-      },
-      { passive: true }
-    );
-  }
-
   /* ---------------- 左边缘右滑返回 ---------------- */
   function setupSwipeBack() {
     if (!isMobile()) return;
@@ -151,7 +113,6 @@
 
   function init() {
     buildHeroCard();
-    buildBackToTop();
     setupSwipeBack();
   }
 
@@ -165,8 +126,6 @@
   document.addEventListener('pjax:complete', function () {
     var hero = document.querySelector('.m-hero-card');
     if (hero) hero.remove();
-    var btn = document.getElementById('back-to-top');
-    if (btn) btn.remove();
     setTimeout(init, 80);
   });
 
@@ -180,8 +139,6 @@
       } else {
         var hero = document.querySelector('.m-hero-card');
         if (hero) hero.remove();
-        var btn = document.getElementById('back-to-top');
-        if (btn) btn.remove();
       }
     }, 220);
   });
