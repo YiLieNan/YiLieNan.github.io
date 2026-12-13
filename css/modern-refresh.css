@@ -126,3 +126,9 @@ html[data-theme="dark"] #header::after {
 
 
 
+
+/* 2026-12-13 新增「一生一芯」导航项后，中文标签在 1280 下被挤成竖排 */
+#main-nav .main-nav-link { white-space: nowrap; }
+@media (max-width: 1400px) {
+  #main-nav .main-nav-link-wrap { padding: 0 10px; }
+}
