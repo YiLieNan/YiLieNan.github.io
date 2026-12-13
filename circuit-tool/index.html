@@ -46,7 +46,7 @@
 <meta name="generator" content="Hexo 8.1.2"></head>
 
   <body>
-      <link rel="stylesheet" href="/css/mobile-optimize.css?v=1784550620"><link rel="stylesheet" href="/css/liquid-glass.css?v=20261035"><link rel="stylesheet" href="/css/liquid-type.css?v=20261032"><link rel="stylesheet" href="/css/modern-refresh.css?v=20261128"><link rel="stylesheet" href="/css/mobile-v2.css?v=20261213"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"YiLieNan の 小屋","description":"YiLieNan 的个人博客，记录学习与生活","url":"https://yileina.cyou"}</script>
+      <link rel="stylesheet" href="/css/mobile-optimize.css?v=1784550620"><link rel="stylesheet" href="/css/liquid-glass.css?v=20261214"><link rel="stylesheet" href="/css/liquid-type.css?v=20261032"><link rel="stylesheet" href="/css/modern-refresh.css?v=20261128"><link rel="stylesheet" href="/css/mobile-v2.css?v=20261215"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"YiLieNan の 小屋","description":"YiLieNan 的个人博客，记录学习与生活","url":"https://yileina.cyou"}</script>
       <div id='loader'>
     <div class="loading-left-bg loading-bg"></div>
     <div class="loading-right-bg loading-bg"></div>
@@ -507,7 +507,7 @@ letter-spacing: 2px;
 <div class="circuit-toolbox">
 
 <div style="text-align:center;margin-bottom:20px">
-<h2 style="color:#7c3aed">⚡ 电路分析工具箱</h2>
+<h2 style="color:#7c3aed">电路分析工具箱</h2>
 <p style="color:#666;font-size:14px">输入已知参数，自动计算未知量，并列出所用知识点</p>
 </div>
 
@@ -515,9 +515,9 @@ letter-spacing: 2px;
 
 <!-- 1. 欧姆定律 -->
 <div class="tool-card">
-<h3>📐 欧姆定律 <small>Ohm's Law</small></h3>
+<h3>欧姆定律 <small>Ohm's Law</small></h3>
 <div class="formula">V = I × R</div>
-<div class="diagram">—💡—</div>
+<div class="diagram">——</div>
 <div class="input-row">
 <label>电压 V</label>
 <input type="number" id="ohm-v" placeholder="V" step="any">
@@ -542,7 +542,7 @@ letter-spacing: 2px;
 
 <!-- 2. 串联电路 -->
 <div class="tool-card">
-<h3>🔗 串联电路 <small>Series Circuit</small></h3>
+<h3>串联电路 <small>Series Circuit</small></h3>
 <div class="formula">R总 = R₁ + R₂ + ... &nbsp; I = V / R总</div>
 <div class="diagram">—R₁—R₂—</div>
 <div class="input-row">
@@ -563,7 +563,7 @@ letter-spacing: 2px;
 
 <!-- 3. 并联电路 -->
 <div class="tool-card">
-<h3>🔀 并联电路 <small>Parallel Circuit</small></h3>
+<h3>并联电路 <small>Parallel Circuit</small></h3>
 <div class="formula">1/R总 = 1/R₁ + 1/R₂ &nbsp; I分 = V / R分</div>
 <div class="diagram">—┬—R₁—┐<br> &nbsp; └—R₂—┘</div>
 <div class="input-row">
@@ -584,7 +584,7 @@ letter-spacing: 2px;
 
 <!-- 4. 分压电路 -->
 <div class="tool-card">
-<h3>🔽 分压电路 <small>Voltage Divider</small></h3>
+<h3>分压电路 <small>Voltage Divider</small></h3>
 <div class="formula">Vout = Vin × R₂ / (R₁ + R₂)</div>
 <div class="diagram">Vin —R₁—┬— Vout<br> &nbsp; &nbsp; &nbsp; &nbsp; R₂<br> &nbsp; &nbsp; &nbsp; &nbsp; GND</div>
 <div class="input-row">
@@ -605,7 +605,7 @@ letter-spacing: 2px;
 
 <!-- 5. 功率计算 -->
 <div class="tool-card">
-<h3>🔥 功率计算 <small>Power</small></h3>
+<h3>功率计算 <small>Power</small></h3>
 <div class="formula">P = V × I = I²R = V²/R</div>
 <div class="input-row">
 <label>电压 V</label>
@@ -625,7 +625,7 @@ letter-spacing: 2px;
 
 <!-- 6. 电阻色环解码 -->
 <div class="tool-card">
-<h3>🎨 电阻色环解码 <small>Color Code</small></h3>
+<h3>电阻色环解码 <small>Color Code</small></h3>
 <div class="formula">四环电阻：A B ×10^C ±D%</div>
 <div class="input-row">
 <label>环1</label>
@@ -670,7 +670,7 @@ letter-spacing: 2px;
 
 <!-- 7. 基尔霍夫电流定律 KCL -->
 <div class="tool-card">
-<h3>🌊 KCL 节点电流 <small>Kirchhoff's Current Law</small></h3>
+<h3>KCL 节点电流 <small>Kirchhoff's Current Law</small></h3>
 <div class="formula">ΣI入 = ΣI出</div>
 <div class="input-row">
 <label>I₁ 流入</label>
@@ -690,7 +690,7 @@ letter-spacing: 2px;
 
 <!-- 8. RC 时间常数 -->
 <div class="tool-card">
-<h3>⏱️ RC 时间常数 <small>Time Constant</small></h3>
+<h3>⏱RC 时间常数 <small>Time Constant</small></h3>
 <div class="formula">τ = R × C</div>
 <div class="input-row">
 <label>电阻 R</label>
@@ -744,7 +744,7 @@ return v.toFixed(2) + ' Ω';
 
 function showResult(id, html, knowledge) {
 var el = document.getElementById(id);
-var kHtml = knowledge ? '<br>📖 <span style="font-size:12px;color:#888">涉及知识点：</span>' +
+var kHtml = knowledge ? '<br><span style="font-size:12px;color:#888">涉及知识点：</span>' +
 knowledge.map(function(k) { return '<span class="knowledge-tag">' + k + '</span>'; }).join('') : '';
 el.innerHTML = html + kHtml;
 el.classList.add('show');
@@ -764,7 +764,7 @@ var v = getUnitValue('ohm-v');
 var i = getUnitValue('ohm-i');
 var r = getUnitValue('ohm-r');
 var known = [v !== null, i !== null, r !== null].filter(Boolean).length;
-if (known < 2) { showResult('ohm-result', '⚠️ 至少输入两个已知量'); return; }
+if (known < 2) { showResult('ohm-result', '至少输入两个已知量'); return; }
 
 var html = '';
 var knowledge = ['欧姆定律 V = IR'];
@@ -779,7 +779,7 @@ function calcSeries() {
 var r1 = parseFloat(document.getElementById('series-r1').value);
 var r2 = parseFloat(document.getElementById('series-r2').value);
 var v = parseFloat(document.getElementById('series-v').value);
-if (isNaN(r1) || isNaN(r2) || isNaN(v)) { showResult('series-result', '⚠️ 请填写所有参数'); return; }
+if (isNaN(r1) || isNaN(r2) || isNaN(v)) { showResult('series-result', '请填写所有参数'); return; }
 
 var rt = r1 + r2;
 var i = v / rt;
@@ -800,7 +800,7 @@ function calcParallel() {
 var r1 = parseFloat(document.getElementById('para-r1').value);
 var r2 = parseFloat(document.getElementById('para-r2').value);
 var v = parseFloat(document.getElementById('para-v').value);
-if (isNaN(r1) || isNaN(r2) || isNaN(v)) { showResult('para-result', '⚠️ 请填写所有参数'); return; }
+if (isNaN(r1) || isNaN(r2) || isNaN(v)) { showResult('para-result', '请填写所有参数'); return; }
 
 var rt = 1 / (1/r1 + 1/r2);
 var i1 = v / r1, i2 = v / r2, it = i1 + i2;
@@ -820,7 +820,7 @@ function calcDivider() {
 var vin = parseFloat(document.getElementById('div-vin').value);
 var r1 = parseFloat(document.getElementById('div-r1').value);
 var r2 = parseFloat(document.getElementById('div-r2').value);
-if (isNaN(vin) || isNaN(r1) || isNaN(r2)) { showResult('div-result', '⚠️ 请填写所有参数'); return; }
+if (isNaN(vin) || isNaN(r1) || isNaN(r2)) { showResult('div-result', '请填写所有参数'); return; }
 
 var vout = vin * r2 / (r1 + r2);
 var i = vin / (r1 + r2);
@@ -840,7 +840,7 @@ var i = parseFloat(document.getElementById('pow-i').value);
 var r = parseFloat(document.getElementById('pow-r').value);
 
 var known = [!isNaN(v), !isNaN(i), !isNaN(r)].filter(Boolean).length;
-if (known < 2) { showResult('pow-result', '⚠️ 至少输入两个已知量'); return; }
+if (known < 2) { showResult('pow-result', '至少输入两个已知量'); return; }
 
 var html = '';
 var knowledge = ['功率公式 P = VI = I²R = V²/R'];
@@ -892,7 +892,7 @@ var i2 = parseFloat(document.getElementById('kcl-i2').value);
 var i3 = parseFloat(document.getElementById('kcl-i3').value);
 
 var known = [!isNaN(i1), !isNaN(i2), !isNaN(i3)].filter(Boolean).length;
-if (known < 2) { showResult('kcl-result', '⚠️ 至少输入两个已知电流'); return; }
+if (known < 2) { showResult('kcl-result', '至少输入两个已知电流'); return; }
 
 var html = '';
 var knowledge = ['基尔霍夫电流定律 KCL: ΣI入 = ΣI出'];
@@ -909,7 +909,7 @@ html = 'I₁ = I₃ - I₂ = ' + formatVal(i3) + ' - ' + formatVal(i2) + ' = <sp
 } else {
 html = 'I入 = ' + formatVal(i1) + ' + ' + formatVal(i2) + ' = ' + formatVal(i1+i2) + ' A<br>' +
 'I出 = ' + formatVal(i3) + ' A<br>' +
-'ΣI入 = ΣI出 ✅ ' + (Math.abs(i1+i2 - i3) < 0.001 ? '成立' : '不成立，差 ' + formatVal(Math.abs(i1+i2-i3)) + ' A');
+'ΣI入 = ΣI出 ' + (Math.abs(i1+i2 - i3) < 0.001 ? '成立' : '不成立，差 ' + formatVal(Math.abs(i1+i2-i3)) + ' A');
 }
 
 showResult('kcl-result', html, knowledge);
@@ -919,7 +919,7 @@ showResult('kcl-result', html, knowledge);
 function calcRC() {
 var r = parseFloat(document.getElementById('rc-r').value);
 var c = parseFloat(document.getElementById('rc-c').value);
-if (isNaN(r) || isNaN(c)) { showResult('rc-result', '⚠️ 请填写所有参数'); return; }
+if (isNaN(r) || isNaN(c)) { showResult('rc-result', '请填写所有参数'); return; }
 
 var tau = r * c;
 var tCharge = tau * 5; // 5τ 充满
@@ -1251,6 +1251,6 @@ showResult('rc-result', html, ['RC 时间常数 τ = RC', '一阶电路响应：
 
 
 
-      <script src="/js/player-drag.js?v=1784550620"></script><script src="/js/mobile-optimize.js?v=20261213"></script><script>function bindAvatar(){var a=document.querySelector(".sidebar-author");if(a){a.style.cursor="pointer";a.addEventListener("click",function(){location.href="/intro"})}}document.addEventListener("DOMContentLoaded",bindAvatar);document.addEventListener("pjax:complete",bindAvatar);</script><script src="/js/blog-comments.js?v=1784550620" defer></script><script src="/js/spherical-player.js?v=1784550620" defer></script><script src="/lib/gsap/gsap.min.js" defer></script><script src="/lib/gsap/ScrollTrigger.min.js" defer></script><script src="/js/elaina-motion.js?v=20261213" defer></script><script src="/js/glass-light.js?v=20261112" defer></script><script src="/js/typewriter.js?v=20261119" defer></script>
+      <script src="/js/player-drag.js?v=1784550620"></script><script src="/js/mobile-optimize.js?v=20261214"></script><script>function bindAvatar(){var a=document.querySelector(".sidebar-author");if(a){a.style.cursor="pointer";a.addEventListener("click",function(){location.href="/intro"})}}document.addEventListener("DOMContentLoaded",bindAvatar);document.addEventListener("pjax:complete",bindAvatar);</script><script src="/js/blog-comments.js?v=20261214" defer></script><script src="/js/spherical-player.js?v=20261214" defer></script><script src="/lib/gsap/gsap.min.js" defer></script><script src="/lib/gsap/ScrollTrigger.min.js" defer></script><script src="/js/elaina-motion.js?v=20261213" defer></script><script src="/js/glass-light.js?v=20261112" defer></script><script src="/js/typewriter.js?v=20261119" defer></script>
   <!-- hexo injector body_end start --><script src="/js/elaina-bg.js?v=20261213"></script><script>(function(){var t0=Date.now();function fsHide(){var l=document.getElementById("loader");if(!l)return;l.classList.add("loading");if(Date.now()-t0>5000){var s=document.createElement("style");s.textContent="#loader{display:none!important}";document.head.appendChild(s);}}if(document.readyState==="complete"){setTimeout(fsHide,1200)}else{window.addEventListener("load",function(){setTimeout(fsHide,600)});setTimeout(fsHide,3500)}})();</script><!-- hexo injector body_end end --></body>
   </html>

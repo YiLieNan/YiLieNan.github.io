@@ -259,15 +259,6 @@ body .archives-outer-wrap {
   box-shadow: var(--glass-shadow), var(--glass-inset);
 }
 
-/* ---------- 手机底部 tab 栏统一玻璃 ---------- */
-#mobile-tab-bar {
-  background: var(--glass-bg-navy) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  border: 1px solid var(--glass-border-dim);
-  box-shadow: var(--glass-shadow), var(--glass-inset);
-}
-
 /* ---------- 音乐播放器面板 ---------- */
 #sp-panel {
   background: var(--glass-bg-navy) !important;

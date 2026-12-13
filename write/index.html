@@ -285,12 +285,12 @@ body {
 
 <!-- ═══════════════════ 登录 ═══════════════════ -->
 <div id="login-box">
-  <div class="icon">🧹</div>
+  <div class="icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V6.6a4 4 0 0 1 8 0V10"/><path d="M12 14.6v2.6"/></svg></div>
   <h2>博客管理后台</h2>
   <div class="sub">只有站长知道密码</div>
   <input type="password" id="admin-pwd" placeholder="输入密钥"
          onkeydown="if(event.key==='Enter')doLogin()">
-  <div class="error" id="login-err">🔒 密钥错误</div>
+  <div class="error" id="login-err">密钥错误</div>
   <button class="btn" onclick="doLogin()">进入</button>
 </div>
 
@@ -299,43 +299,43 @@ body {
 
   <!-- 标签栏 -->
   <div class="tab-bar">
-    <div class="tab active" data-tab="write" onclick="switchTab('write')">✏️ 写文章</div>
-    <div class="tab" data-tab="manage" onclick="switchTab('manage')">📂 文章管理</div>
-    <div class="tab" data-tab="intro" onclick="switchTab('intro')">👤 自我介绍</div>
-    <div class="tab" data-tab="friend" onclick="switchTab('friend')">🔗 友链</div>
-    <div class="tab" data-tab="comments" onclick="switchTab('comments')">💬 评论</div>
-    <div class="tab" data-tab="music" onclick="switchTab('music')">🎵 音乐</div>
-    <div class="tab" data-tab="settings" onclick="switchTab('settings')">⚙️ 设置</div>
-    <div class="tab" data-tab="stats" onclick="switchTab('stats')">📊 网站数据</div>
+    <div class="tab active" data-tab="write" onclick="switchTab('write')">写文章</div>
+    <div class="tab" data-tab="manage" onclick="switchTab('manage')">文章管理</div>
+    <div class="tab" data-tab="intro" onclick="switchTab('intro')">自我介绍</div>
+    <div class="tab" data-tab="friend" onclick="switchTab('friend')">友链</div>
+    <div class="tab" data-tab="comments" onclick="switchTab('comments')">评论</div>
+    <div class="tab" data-tab="music" onclick="switchTab('music')">音乐</div>
+    <div class="tab" data-tab="settings" onclick="switchTab('settings')">设置</div>
+    <div class="tab" data-tab="stats" onclick="switchTab('stats')">网站数据</div>
   </div>
 
   <!-- ═══════════════ 写文章 ═══════════════ -->
   <div class="tab-page active" id="page-write">
     <div class="app-header">
-      <h1>🧹 <span>写文章</span></h1>
+      <h1><span>写文章</span></h1>
       <div class="actions">
-        <button class="btn btn-ghost" onclick="saveDraft()">💾 存草稿</button>
+        <button class="btn btn-ghost" onclick="saveDraft()">存草稿</button>
       </div>
     </div>
 
     <div class="post-meta">
-      <input type="text" id="post-title" placeholder="📄 文章标题" autocomplete="off">
+      <input type="text" id="post-title" placeholder="文章标题" autocomplete="off">
     </div>
 
     <!-- 分区 + 标签 + 封面 -->
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
       <select id="post-category" style="padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none;min-width:110px;background:#fff">
-        <option value="学习">📚 学习</option>
-        <option value="日常">☀️ 日常</option>
+        <option value="学习">学习</option>
+        <option value="日常">日常</option>
       </select>
-      <input type="text" id="post-tags" placeholder="🏷️ 标签，逗号分隔" style="flex:1;min-width:150px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none" autocomplete="off">
-      <button class="btn btn-sm btn-secondary" onclick="autoFillTags()" title="根据内容自动生成标签">🏷️ 自动标签</button>
+      <input type="text" id="post-tags" placeholder="标签，逗号分隔" style="flex:1;min-width:150px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none" autocomplete="off">
+      <button class="btn btn-sm btn-secondary" onclick="autoFillTags()" title="根据内容自动生成标签">自动标签</button>
     </div>
 
     <!-- 封面选择 -->
     <div style="background:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 2px 12px rgba(124,58,237,0.06);margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <span style="font-size:13px;font-weight:600;color:#666">🖼️ 封面图</span>
+        <span style="font-size:13px;font-weight:600;color:#666">封面图</span>
         <select id="cover-select" onchange="updateCoverPreview()" style="padding:6px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none;min-width:160px;background:#fff">
           <option value="1">cover-1</option>
           <option value="2">cover-2</option>
@@ -394,7 +394,7 @@ body {
           <option value="55">cover-55</option>
           <option value="56">cover-56</option>
         </select>
-        <span style="font-size:13px;font-weight:600;color:#666">🖼️ 头图(banner)</span>
+        <span style="font-size:13px;font-weight:600;color:#666">头图(banner)</span>
         <select id="banner-select" onchange="updateBannerPreview()" style="padding:6px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none;min-width:160px;background:#fff">
           <option value="">— 默认横幅 —</option>
           <option value="elaina-banner">伊蕾娜横幅</option>
@@ -413,9 +413,9 @@ body {
     </div>
 
     <div class="draft-bar">
-      <span class="label">📂 草稿</span>
+      <span class="label">草稿</span>
       <select id="draft-select" onchange="loadDraft(this.value)"><option value="">— 新建 —</option></select>
-      <button class="btn btn-sm btn-secondary" onclick="deleteDraft()">🗑️ 删除草稿</button>
+      <button class="btn btn-sm btn-secondary" onclick="deleteDraft()">删除草稿</button>
       <span class="hint" id="draft-hint"></span>
     </div>
 
@@ -425,11 +425,11 @@ body {
 
     <div class="action-bar">
       <div class="btn-group">
-        <button class="btn btn-primary" id="publish-btn" onclick="publishPost()">🚀 发布文章</button>
-        <button class="btn btn-secondary" onclick="aiPolishAndPublish()">✨ AI润色后发布</button>
-        <button class="btn btn-secondary" onclick="toggleSource()">📝 源码</button>
+        <button class="btn btn-primary" id="publish-btn" onclick="publishPost()">发布文章</button>
+        <button class="btn btn-secondary" onclick="aiPolishAndPublish()">AI润色后发布</button>
+        <button class="btn btn-secondary" onclick="toggleSource()">源码</button>
       </div>
-      <div class="status" id="action-status">就绪 ✓</div>
+      <div class="status" id="action-status">就绪 </div>
     </div>
   </div>
 
@@ -441,9 +441,9 @@ body {
 
     <div class="post-list-wrap">
       <div class="post-list-header">
-        <h2>📂 已发布文章</h2>
+        <h2>已发布文章</h2>
         <span id="post-count"></span>
-        <button class="btn btn-sm btn-secondary" onclick="refreshPostList()">🔄 刷新</button>
+        <button class="btn btn-sm btn-secondary" onclick="refreshPostList()">刷新</button>
       </div>
       <div id="post-list">
         <div class="post-list-loading">⏳ 加载中...</div>
@@ -455,10 +455,10 @@ body {
   <div class="tab-page" id="page-intro">
     <div class="post-list-wrap">
       <div class="post-list-header">
-        <h2>👤 自我介绍</h2>
+        <h2>自我介绍</h2>
         <div style="display:flex;gap:8px;align-items:center">
           <span id="intro-save-status" style="font-size:12px;color:#059669"></span>
-          <button class="btn btn-primary" onclick="saveIntro()" style="padding:6px 16px;font-size:13px">💾 保存</button>
+          <button class="btn btn-primary" onclick="saveIntro()" style="padding:6px 16px;font-size:13px">保存</button>
         </div>
       </div>
       <div style="padding:30px;max-width:600px;margin:0 auto;text-align:center">
@@ -466,25 +466,25 @@ body {
         <!-- 头像 -->
         <div style="position:relative;display:inline-block;margin-bottom:10px" id="intro-edit-avatar">
           <img id="intro-preview-avatar" src="/images/elaina-avatar.webp" style="width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 4px 20px rgba(0,0,0,0.1);border:3px solid var(--red-2,#fff);cursor:pointer">
-          <div style="position:absolute;bottom:0;right:0;background:#7c3aed;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2)" onclick="editIntroField('avatar')">✏️</div>
+          <div style="position:absolute;bottom:0;right:0;background:#7c3aed;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2)" onclick="editIntroField('avatar')"></div>
         </div>
 
         <!-- 昵称 -->
         <div style="position:relative;display:inline-block">
           <h1 id="intro-preview-name" style="font-size:26px;color:#d63031;margin:16px 0 8px;cursor:pointer" onclick="editIntroField('name')">YiLieNan</h1>
-          <span style="position:absolute;top:0;right:-28px;font-size:12px;cursor:pointer;color:#7c3aed;opacity:0.5" onclick="editIntroField('name')">✏️</span>
+          <span style="position:absolute;top:0;right:-28px;font-size:12px;cursor:pointer;color:#7c3aed;opacity:0.5" onclick="editIntroField('name')"></span>
         </div>
 
         <!-- 简介 -->
         <div style="position:relative;margin:0 20px">
           <p id="intro-preview-bio" style="font-size:15px;color:#555;line-height:1.6;cursor:pointer;min-height:24px" onclick="editIntroField('bio')">一个热爱技术与动漫的开发者。</p>
-          <span style="position:absolute;top:0;right:-20px;font-size:12px;cursor:pointer;color:#7c3aed;opacity:0.5" onclick="editIntroField('bio')">✏️</span>
+          <span style="position:absolute;top:0;right:-20px;font-size:12px;cursor:pointer;color:#7c3aed;opacity:0.5" onclick="editIntroField('bio')"></span>
         </div>
 
         <!-- 详细介绍 -->
         <div style="position:relative;margin:0 20px 20px">
           <p id="intro-preview-desc" style="font-size:14px;color:#888;line-height:1.6;cursor:pointer;min-height:20px" onclick="editIntroField('desc')">电子/电气工程专业学生，伊蕾娜（魔女之旅）重度粉丝。</p>
-          <span style="position:absolute;top:0;right:-20px;font-size:12px;cursor:pointer;color:#7c3aed;opacity:0.5" onclick="editIntroField('desc')">✏️</span>
+          <span style="position:absolute;top:0;right:-20px;font-size:12px;cursor:pointer;color:#7c3aed;opacity:0.5" onclick="editIntroField('desc')"></span>
         </div>
 
         <!-- 链接 -->
@@ -511,17 +511,17 @@ body {
   <div class="tab-page" id="page-friend">
     <div class="post-list-wrap">
       <div class="post-list-header">
-        <h2>🔗 友链管理</h2>
+        <h2>友链管理</h2>
         <div style="display:flex;gap:8px;align-items:center">
           <span id="friend-save-status" style="font-size:12px;color:#059669"></span>
-          <button class="btn btn-primary" onclick="saveFriendLinks()" style="padding:6px 16px;font-size:13px">💾 保存</button>
+          <button class="btn btn-primary" onclick="saveFriendLinks()" style="padding:6px 16px;font-size:13px">保存</button>
         </div>
       </div>
       <div style="padding:20px">
 
         <!-- 友链描述 -->
         <div style="margin-bottom:16px">
-          <label style="font-size:13px;font-weight:600;color:#666;display:block;margin-bottom:6px">📝 页面描述</label>
+          <label style="font-size:13px;font-weight:600;color:#666;display:block;margin-bottom:6px">页面描述</label>
           <input type="text" id="friend-description" value="欢迎交换友链！" style="width:100%;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none;box-sizing:border-box">
         </div>
 
@@ -532,7 +532,7 @@ body {
 
         <!-- 添加按钮 -->
         <button class="btn btn-secondary" onclick="addFriendLink()" style="margin-top:12px;width:100%;justify-content:center;padding:12px">
-          ➕ 添加友链
+          添加友链
         </button>
 
         <!-- 编辑/添加弹窗 -->
@@ -573,10 +573,10 @@ body {
   <div class="tab-page" id="page-comments">
     <div class="post-list-wrap">
       <div class="post-list-header">
-        <h2>💬 评论管理</h2>
+        <h2>评论管理</h2>
         <div style="display:flex;gap:8px;align-items:center">
           <span id="comments-refresh-status" style="font-size:12px;color:#888"></span>
-          <button class="btn btn-secondary" onclick="loadAllComments()" style="padding:6px 16px;font-size:13px">🔄 刷新</button>
+          <button class="btn btn-secondary" onclick="loadAllComments()" style="padding:6px 16px;font-size:13px">刷新</button>
         </div>
       </div>
       <div style="padding:20px">
@@ -602,16 +602,16 @@ body {
   <div class="tab-page" id="page-music">
     <div class="post-list-wrap">
       <div class="post-list-header">
-        <h2>🎵 音乐管理</h2>
+        <h2>音乐管理</h2>
         <div style="display:flex;gap:8px;align-items:center">
           <span id="music-save-status" style="font-size:12px;color:#059669"></span>
-          <button class="btn btn-primary" onclick="saveMusicConfig()" style="padding:6px 16px;font-size:13px">💾 保存</button>
+          <button class="btn btn-primary" onclick="saveMusicConfig()" style="padding:6px 16px;font-size:13px">保存</button>
         </div>
       </div>
       <div style="padding:20px">
         <!-- 播放器设置 -->
         <div style="margin-bottom:16px;padding:14px;background:#faf5ff;border-radius:10px">
-          <label style="font-size:13px;font-weight:600;color:#666;display:block;margin-bottom:8px">⚙️ 播放器设置</label>
+          <label style="font-size:13px;font-weight:600;color:#666;display:block;margin-bottom:8px">播放器设置</label>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             <label style="font-size:13px;color:#666;display:flex;align-items:center;gap:4px">
               <input type="checkbox" id="music-fixed"> 固定模式
@@ -643,7 +643,7 @@ body {
 
         <!-- 歌曲列表 -->
         <div style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:13px;font-weight:600;color:#666">🎶 歌曲列表 (<span id="music-count">0</span> 首)</span>
+          <span style="font-size:13px;font-weight:600;color:#666">歌曲列表 (<span id="music-count">0</span> 首)</span>
         </div>
         <div id="music-list">
           <div class="post-list-loading">⏳ 加载中…</div>
@@ -651,13 +651,13 @@ body {
 
         <!-- 添加歌曲按钮 -->
         <button class="btn btn-secondary" onclick="addMusicSong()" style="margin-top:12px;width:100%;justify-content:center;padding:12px">
-          ➕ 添加歌曲
+          添加歌曲
         </button>
 
         <!-- 保存后操作 -->
         <div id="music-after-save" style="display:none;margin-top:12px;padding:14px;background:#fefce8;border-radius:10px;border:1px solid #fde68a">
-          <p style="font-size:13px;color:#92400e;margin-bottom:8px">✅ 配置已保存到仓库，需要重新构建网站才能让播放器生效。</p>
-          <button class="btn btn-primary" onclick="triggerMusicRebuild()" style="padding:8px 20px;font-size:13px">🚀 触发重新构建</button>
+          <p style="font-size:13px;color:#92400e;margin-bottom:8px">配置已保存到仓库，需要重新构建网站才能让播放器生效。</p>
+          <button class="btn btn-primary" onclick="triggerMusicRebuild()" style="padding:8px 20px;font-size:13px">触发重新构建</button>
           <span id="music-rebuild-status" style="font-size:12px;color:#888;margin-left:8px"></span>
         </div>
 
@@ -696,11 +696,11 @@ body {
   <div class="tab-page" id="page-settings">
     <div class="post-list-wrap">
       <div class="post-list-header">
-        <h2>⚙️ 设置</h2>
+        <h2>设置</h2>
       </div>
       <div style="padding:24px">
         <div style="margin-bottom:20px">
-          <h4 style="color:#1e1b4b;margin-bottom:8px">🔑 GitHub Token</h4>
+          <h4 style="color:#1e1b4b;margin-bottom:8px">GitHub Token</h4>
           <p style="font-size:13px;color:#666;margin-bottom:10px">用于发布和删除文章。需要 classic token，勾选 <code>repo</code> 权限。</p>
           <div style="display:flex;gap:8px">
             <input type="password" id="settings-token" placeholder="粘贴 ghp_..." style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none" autocomplete="off">
@@ -710,7 +710,7 @@ body {
         </div>
 
         <div style="margin-bottom:20px">
-          <h4 style="color:#1e1b4b;margin-bottom:8px">🔐 修改密码</h4>
+          <h4 style="color:#1e1b4b;margin-bottom:8px">修改密码</h4>
           <p style="font-size:13px;color:#666;margin-bottom:10px">输入新密码（当前密码是 <code>elaina123</code>）</p>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
             <input type="password" id="settings-new-pwd" placeholder="新密码" style="flex:1;min-width:120px;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px;outline:none" autocomplete="off">
@@ -728,8 +728,8 @@ body {
 <div class="tab-page" id="page-stats">
   <div class="post-list-wrap">
     <div class="post-list-header">
-      <h2>📊 网站数据</h2>
-      <span class="stat-refresh" onclick="loadStats()" title="刷新">🔄</span>
+      <h2>网站数据</h2>
+      <span class="stat-refresh" onclick="loadStats()" title="刷新"></span>
     </div>
     <div id="stats-content"><div class="stat-loading">加载中...</div></div>
   </div>
@@ -738,10 +738,10 @@ body {
 <!-- ═══════════════════ 删除确认模态框 ═══════════════════ -->
 <div class="modal-overlay" id="delete-modal">
   <div class="modal-box" style="max-width:440px">
-    <h3>🗑️ 确认删除</h3>
+    <h3>确认删除</h3>
     <p>确定要删除文章 <strong id="delete-title-text"></strong> 吗？</p>
     <p style="font-size:13px;color:#ef4444;background:#fef2f2;padding:10px;border-radius:8px;margin-top:8px">
-      ⚠️ 此操作不可撤销，文章将从博客永久删除。
+      此操作不可撤销，文章将从博客永久删除。
     </p>
     <div class="btn-row">
       <button class="btn btn-ghost" onclick="closeModal('delete-modal')">取消</button>
@@ -753,7 +753,7 @@ body {
 <!-- ═══════════════════ Token 配置模态框 ═══════════════════ -->
 <div class="modal-overlay" id="token-modal">
   <div class="modal-box">
-    <h3>🔑 后台配置</h3>
+    <h3>后台配置</h3>
     <p>源码仓库名（格式：用户名/仓库名）</p>
     <input type="text" id="repo-input" placeholder="例如 yourname/your-repo" autocomplete="off">
     <p>GitHub Token（classic 类型，勾选 <code>repo</code> 权限）</p>
@@ -773,7 +773,7 @@ body {
 <!-- ═══════════════════ 源码查看模态框 ═══════════════════ -->
 <div class="modal-overlay" id="source-modal">
   <div class="modal-box" style="max-width:720px">
-    <h3>📝 Markdown 源码</h3>
+    <h3>Markdown 源码</h3>
     <p style="margin-bottom:8px">发布时将以下内容提交到 GitHub。</p>
     <textarea id="source-view" style="width:100%;min-height:350px;font-family:monospace;font-size:13px;padding:12px;border:1px solid #ddd;border-radius:8px;resize:vertical" readonly></textarea>
     <div class="btn-row"><button class="btn btn-ghost" onclick="closeModal('source-modal')">关闭</button></div>
@@ -836,7 +836,7 @@ async function doLogin() {
     document.getElementById('editor-app').style.display = 'block';
     initEditor();
     checkAllTokens();
-    if (!CONFIG.repo) { var ri = document.getElementById('repo-input'); if (ri) ri.value = ''; openModal('token-modal'); setStatus('⚠️ 请先填写源码仓库名', 'error'); }
+    if (!CONFIG.repo) { var ri = document.getElementById('repo-input'); if (ri) ri.value = ''; openModal('token-modal'); setStatus('请先填写源码仓库名', 'error'); }
     loadDraftList();
     loadCurrentDraft();
   } else {
@@ -866,9 +866,9 @@ function getToken() { return localStorage.getItem(CONFIG.storageKey.token) || ''
 function checkAllTokens() {
   var token = getToken();
   var ok = token && token.startsWith('ghp_');
-  var msg = !CONFIG.repo ? '<span class="status-missing">❌ 未配置源码仓库 — 点「设置」配置</span>'
-    : ok ? '<span class="status-ok">✅ Token 已配置</span>'
-    : '<span class="status-missing">❌ 未配置 Token — 点「设置」配置</span>';
+  var msg = !CONFIG.repo ? '<span class="status-missing">未配置源码仓库 — 点「设置」配置</span>'
+    : ok ? '<span class="status-ok">Token 已配置</span>'
+    : '<span class="status-missing">未配置 Token — 点「设置」配置</span>';
 
   var el = document.getElementById('manage-token-status');
   if (el) el.innerHTML = msg;
@@ -882,14 +882,14 @@ function saveToken() {
   if (repoVal) { localStorage.setItem(CONFIG.storageKey.repo, repoVal); CONFIG.repo = repoVal; }
   closeModal('token-modal');
   checkAllTokens();
-  setStatus('Token 已保存 ✅', 'success');
+  setStatus('Token 已保存 ', 'success');
 }
 
 function saveSettingsToken() {
   var val = document.getElementById('settings-token').value.trim();
   if (!val) return;
   localStorage.setItem(CONFIG.storageKey.token, val);
-  document.getElementById('settings-token-status').textContent = '✅ 已保存！';
+  document.getElementById('settings-token-status').textContent = '已保存！';
   checkAllTokens();
   setTimeout(function() { document.getElementById('settings-token-status').textContent = ''; }, 3000);
 }
@@ -905,13 +905,13 @@ async function changePassword() {
   var statusEl = document.getElementById('settings-pwd-status');
 
   if (!pwd || pwd.length < 4) {
-    statusEl.textContent = '⚠️ 密码至少 4 位'; statusEl.style.color = '#ef4444'; return;
+    statusEl.textContent = '密码至少 4 位'; statusEl.style.color = '#ef4444'; return;
   }
   if (pwd !== confirm) {
-    statusEl.textContent = '⚠️ 两次输入不一致'; statusEl.style.color = '#ef4444'; return;
+    statusEl.textContent = '两次输入不一致'; statusEl.style.color = '#ef4444'; return;
   }
 
-  statusEl.innerHTML = '⚠️ 纯静态站点不支持前端改密（安全升级已移除该能力）。<br><small style="color:#999">如需改密请联系站长更新部署。</small>';
+  statusEl.innerHTML = '纯静态站点不支持前端改密（安全升级已移除该能力）。<br><small style="color:#999">如需改密请联系站长更新部署。</small>';
   statusEl.style.color = '#d97706';
   document.getElementById('settings-new-pwd').value = '';
   document.getElementById('settings-confirm-pwd').value = '';
@@ -930,7 +930,7 @@ function initEditor() {
   if (quill) return;
   quill = new Quill('#editor-container', {
     theme: 'snow',
-    placeholder: '在这里写文章... 可以直接粘贴图片 📷',
+    placeholder: '在这里写文章... 可以直接粘贴图片 ',
     modules: {
       toolbar: [
         [{ header: [1, 2, 3, false] }],
@@ -973,9 +973,9 @@ function initEditor() {
 // ═══════════════════ 图片上传 ═══════════════════
 function uploadImage(file) {
   if (file.size > 5 * 1024 * 1024) {
-    setStatus('⚠️ 图片超过 5MB，请压缩后重试', 'error'); return;
+    setStatus('图片超过 5MB，请压缩后重试', 'error'); return;
   }
-  setStatus('📤 上传图片中...', '');
+  setStatus('上传图片中...', '');
   var btn = document.getElementById('publish-btn');
   btn.disabled = true;
 
@@ -986,12 +986,12 @@ function uploadImage(file) {
     var filename = 'post-' + Date.now() + '.' + ext;
     var path = 'source/images/posts/' + filename;
     var token = getToken();
-    if (!token || !CONFIG.repo) { openModal('token-modal'); setStatus('❌ 请先配置源码仓库与 Token', 'error'); btn.disabled = false; return; }
+    if (!token || !CONFIG.repo) { openModal('token-modal'); setStatus('请先配置源码仓库与 Token', 'error'); btn.disabled = false; return; }
 
     fetch('https://api.github.com/repos/' + CONFIG.repo + '/contents/' + path, {
       method: 'PUT',
       headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: '📷 上传图片：' + filename, content: base64Data, branch: CONFIG.branch })
+      body: JSON.stringify({ message: '上传图片：' + filename, content: base64Data, branch: CONFIG.branch })
     })
     .then(function(r) { return r.json(); })
     .then(function(data) {
@@ -1000,12 +1000,12 @@ function uploadImage(file) {
         var range = quill.getSelection(true);
         quill.insertEmbed(range.index, 'image', imgUrl);
         quill.setSelection(range.index + 1);
-        setStatus('✅ 图片已插入: ' + filename, 'success');
+        setStatus('图片已插入: ' + filename, 'success');
       } else {
-        setStatus('❌ 图片上传失败: ' + (data.message || ''), 'error');
+        setStatus('图片上传失败: ' + (data.message || ''), 'error');
       }
     })
-    .catch(function(err) { setStatus('❌ 上传出错: ' + err.message, 'error'); })
+    .catch(function(err) { setStatus('上传出错: ' + err.message, 'error'); })
     .finally(function() { btn.disabled = false; });
   };
   reader.readAsDataURL(file);
@@ -1036,7 +1036,7 @@ function updateBannerPreview() {
 // ═══════════════════ 自动标签 ═══════════════════
 function autoFillTags() {
   var content = document.getElementById('post-title').value.trim() + ' ' + (quill ? quill.getText() : '');
-  if (!content.trim()) { setStatus('⚠️ 请先写点内容', 'error'); return; }
+  if (!content.trim()) { setStatus('请先写点内容', 'error'); return; }
 
   var rules = [
     { kws: ['python','django','flask','pip'], tag: 'Python' },
@@ -1079,7 +1079,7 @@ function autoFillTags() {
   existing.forEach(function(t) { if (found.indexOf(t) === -1) found.push(t); });
 
   document.getElementById('post-tags').value = found.join(', ');
-  setStatus('🏷️ 已生成 ' + found.length + ' 个标签: ' + found.join(', '), 'success');
+  setStatus('已生成 ' + found.length + ' 个标签: ' + found.join(', '), 'success');
 }
 
 // ═══════════════════ 编辑器内容（含分区/封面） ═══════════════════
@@ -1116,7 +1116,7 @@ function setCurrentDraftId(id) {
 
 function saveDraft() {
   var data = getEditorContent();
-  if (!data.title) { setStatus('⚠️ 请填写标题再保存', 'error'); return; }
+  if (!data.title) { setStatus('请填写标题再保存', 'error'); return; }
   var drafts = getDrafts();
   var id = getCurrentDraftId() || 'draft_' + Date.now();
   drafts[id] = { title: data.title, tags: data.tags, html: data.html, markdown: data.markdown, updated: new Date().toLocaleString('zh-CN') };
@@ -1124,7 +1124,7 @@ function saveDraft() {
   setCurrentDraftId(id);
   loadDraftList();
   document.getElementById('draft-select').value = id;
-  setStatus('✅ 草稿已保存：「' + data.title + '」', 'success');
+  setStatus('草稿已保存：「' + data.title + '」', 'success');
 }
 
 function autoSaveDraft() {
@@ -1150,16 +1150,16 @@ function loadDraft(id) {
     editingPath = '';
     editingOriginalTitle = '';
     var btn = document.getElementById('publish-btn');
-    btn.textContent = '🚀 发布文章';
+    btn.textContent = '发布文章';
     btn.className = 'btn btn-primary';
     return;
   }
   var drafts = getDrafts();
   var draft = drafts[id];
-  if (!draft) { setStatus('⚠️ 草稿不存在', 'error'); return; }
+  if (!draft) { setStatus('草稿不存在', 'error'); return; }
   setEditorContent(draft);
   setCurrentDraftId(id);
-  setStatus('📂 已加载草稿：「' + draft.title + '」', 'success');
+  setStatus('已加载草稿：「' + draft.title + '」', 'success');
   document.getElementById('draft-hint').textContent = '最后编辑：' + draft.updated;
 }
 
@@ -1200,7 +1200,7 @@ function deleteDraft() {
   saveDrafts(drafts);
   if (getCurrentDraftId() === id) { setCurrentDraftId(''); setEditorContent({ title: '', tags: '', html: '' }); }
   loadDraftList();
-  setStatus('🗑️ 草稿已删除', 'success');
+  setStatus('草稿已删除', 'success');
 }
 
 // ═══════════════════ 源码查看 ═══════════════════
@@ -1224,12 +1224,12 @@ function triggerRebuild() {
 // ═══════════════════ 发布文章 ═══════════════════
 function publishPost() {
   var token = getToken();
-  if (!token) { openModal('token-modal'); setStatus('❌ 请先配置 Token', 'error'); return; }
+  if (!token) { openModal('token-modal'); setStatus('请先配置 Token', 'error'); return; }
   var title = document.getElementById('post-title').value.trim();
   var tags = document.getElementById('post-tags').value.trim();
   var html = quill ? quill.root.innerHTML : '';
-  if (!title) { setStatus('⚠️ 请填写标题', 'error'); return; }
-  if (!html || html === '<p><br></p>') { setStatus('⚠️ 请写点内容', 'error'); return; }
+  if (!title) { setStatus('请填写标题', 'error'); return; }
+  if (!html || html === '<p><br></p>') { setStatus('请写点内容', 'error'); return; }
 
   // 如果正在编辑旧文章但标题已完全不同，可能是用户手动清了内容写新文章
   if (editingPath && editingOriginalTitle && title !== editingOriginalTitle) {
@@ -1270,7 +1270,7 @@ function publishPost() {
   setStatus('正在推送到 GitHub...', '');
 
   var apiUrl = 'https://api.github.com/repos/' + CONFIG.repo + '/contents/' + path;
-  var body = { message: '📝 通过网页发布：' + title, content: encoded, branch: CONFIG.branch };
+  var body = { message: '通过网页发布：' + title, content: encoded, branch: CONFIG.branch };
   if (editingSha) { body.sha = editingSha; }  // 编辑已有文章
 
   fetch(apiUrl, {
@@ -1286,32 +1286,32 @@ function publishPost() {
       editingOriginalTitle = '';
       var draftId = getCurrentDraftId();
       if (draftId) { var d = getDrafts(); delete d[draftId]; saveDrafts(d); setCurrentDraftId(''); loadDraftList(); }
-      setStatus('✅ 发布成功！部署中...', 'success');
+      setStatus('发布成功！部署中...', 'success');
       document.getElementById('post-title').value = '';
       document.getElementById('post-tags').value = '';
       if (quill) quill.root.innerHTML = '';
       triggerRebuild();
       setTimeout(function() {
-        setStatus('✅ 发布成功！<a href="/' + dateStr.replace(/-/g,'/') + '/' + slug + '/" target="_blank">查看 →</a>', 'success');
+        setStatus('发布成功！<a href="/' + dateStr.replace(/-/g,'/') + '/' + slug + '/" target="_blank">查看 →</a>', 'success');
       }, 2000);
     } else {
       var msg = data.message || '未知错误';
-      if (msg === 'Bad credentials') { setStatus('❌ Token 无效，请重新生成', 'error'); localStorage.removeItem(CONFIG.storageKey.token); checkAllTokens(); }
-      else { setStatus('❌ 失败：' + msg, 'error'); }
+      if (msg === 'Bad credentials') { setStatus('Token 无效，请重新生成', 'error'); localStorage.removeItem(CONFIG.storageKey.token); checkAllTokens(); }
+      else { setStatus('失败：' + msg, 'error'); }
     }
   })
-  .catch(function(err) { setStatus('❌ 网络错误：' + err.message, 'error'); })
-  .finally(function() { btn.disabled = false; btn.textContent = '🚀 发布文章'; btn.className = 'btn btn-primary'; });
+  .catch(function(err) { setStatus('网络错误：' + err.message, 'error'); })
+  .finally(function() { btn.disabled = false; btn.textContent = '发布文章'; btn.className = 'btn btn-primary'; });
 }
 
 // ═══════════════════ AI 润色后发布 ═══════════════════
 function aiPolishAndPublish() {
   var token = getToken();
-  if (!token) { openModal('token-modal'); setStatus('❌ 请先配置 Token', 'error'); return; }
+  if (!token) { openModal('token-modal'); setStatus('请先配置 Token', 'error'); return; }
   var title = document.getElementById('post-title').value.trim();
   var html = quill ? quill.root.innerHTML : '';
-  if (!title) { setStatus('⚠️ 请填写标题', 'error'); return; }
-  if (!html || html === '<p><br></p>') { setStatus('⚠️ 请写点内容', 'error'); return; }
+  if (!title) { setStatus('请填写标题', 'error'); return; }
+  if (!html || html === '<p><br></p>') { setStatus('请写点内容', 'error'); return; }
 
   var content = td.turndown(html);
   var now = new Date();
@@ -1355,7 +1355,7 @@ function aiPolishAndPublish() {
     return null;
   })
   .then(function() {
-    var body = { message: '✍️ 待AI润色: ' + title, content: encoded, branch: CONFIG.branch };
+    var body = { message: '待AI润色: ' + title, content: encoded, branch: CONFIG.branch };
     if (sha) body.sha = sha;
     return fetch('https://api.github.com/repos/' + CONFIG.repo + '/contents/' + draftPath, {
       method: 'PUT',
@@ -1366,18 +1366,18 @@ function aiPolishAndPublish() {
   .then(function(r) { return r.json(); })
   .then(function(data) {
     if (data.content && data.content.sha) {
-      setStatus('✅ 已保存，AI将在1-5分钟内自动润色并发布！可在「文章管理」查看', 'success');
-      btn.textContent = '✅ 已保存';
+      setStatus('已保存，AI将在1-5分钟内自动润色并发布！可在「文章管理」查看', 'success');
+      btn.textContent = '已保存';
     } else {
-      setStatus('❌ 保存失败: ' + (data.message || '未知错误'), 'error');
+      setStatus('保存失败: ' + (data.message || '未知错误'), 'error');
       btn.disabled = false;
-      btn.textContent = '🚀 发布文章';
+      btn.textContent = '发布文章';
     }
   })
   .catch(function(err) {
-    setStatus('❌ 保存失败: ' + err.message, 'error');
+    setStatus('保存失败: ' + err.message, 'error');
     btn.disabled = false;
-    btn.textContent = '🚀 发布文章';
+    btn.textContent = '发布文章';
   });
 }
 
@@ -1396,7 +1396,7 @@ function refreshPostList() {
   .then(function(r) { return r.json(); })
   .then(function(files) {
     if (!Array.isArray(files)) {
-      document.getElementById('post-list').innerHTML = '<div class="post-list-empty"><div class="emoji">📭</div><div>无法加载文章列表</div></div>';
+      document.getElementById('post-list').innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>无法加载文章列表</div></div>';
       return;
     }
     postList = files.filter(function(f) { return f.name.endsWith('.md'); }).sort(function(a, b) {
@@ -1405,7 +1405,7 @@ function refreshPostList() {
     document.getElementById('post-count').textContent = '共 ' + postList.length + ' 篇';
 
     if (postList.length === 0) {
-      document.getElementById('post-list').innerHTML = '<div class="post-list-empty"><div class="emoji">📭</div><div>还没有文章</div></div>';
+      document.getElementById('post-list').innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>还没有文章</div></div>';
       return;
     }
 
@@ -1418,17 +1418,17 @@ function refreshPostList() {
       html += '<div class="post-item">'
         + '<div class="info">'
         + '<div class="post-title"><a href="/' + datePart.replace(/-/g,'/') + '/' + encodeURIComponent(titlePart) + '/" target="_blank">' + escapeHtml(titlePart || file.name) + '</a></div>'
-        + '<div class="post-meta-info"><span>📅 ' + (datePart || '未知日期') + '</span></div>'
+        + '<div class="post-meta-info"><span>' + (datePart || '未知日期') + '</span></div>'
         + '</div>'
         + '<div class="post-actions">'
-        + '<button class="btn btn-sm btn-secondary" onclick="editPost(\'' + file.name + '\')">✏️ 编辑</button>'
-        + '<button class="btn btn-sm btn-danger" onclick="deletePost(\'' + file.name + '\', \'' + file.sha + '\')">🗑️ 删除</button>'
+        + '<button class="btn btn-sm btn-secondary" onclick="editPost(\'' + file.name + '\')">编辑</button>'
+        + '<button class="btn btn-sm btn-danger" onclick="deletePost(\'' + file.name + '\', \'' + file.sha + '\')">删除</button>'
         + '</div></div>';
     });
     document.getElementById('post-list').innerHTML = html;
   })
   .catch(function(err) {
-    document.getElementById('post-list').innerHTML = '<div class="post-list-empty"><div class="emoji">😵</div><div>加载失败: ' + err.message + '</div></div>';
+    document.getElementById('post-list').innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>加载失败: ' + err.message + '</div></div>';
   });
 }
 
@@ -1484,17 +1484,17 @@ function editPost(filename) {
       editingSha = data.sha;
       editingPath = 'source/_posts/' + data.name;
       editingOriginalTitle = title;
-      setStatus('📂 正在编辑：「' + title + '」—— 修改后点发布将更新文章', 'success');
-      document.getElementById('publish-btn').textContent = '🔄 更新文章';
+      setStatus('正在编辑：「' + title + '」—— 修改后点发布将更新文章', 'success');
+      document.getElementById('publish-btn').textContent = '更新文章';
       document.getElementById('publish-btn').className = 'btn btn-warning';
 
       // 切到写文章标签
       switchTab('write');
     } else {
-      setStatus('❌ 读取文章失败: ' + (data.message || ''), 'error');
+      setStatus('读取文章失败: ' + (data.message || ''), 'error');
     }
   })
-  .catch(function(err) { setStatus('❌ 读取出错: ' + err.message, 'error'); });
+  .catch(function(err) { setStatus('读取出错: ' + err.message, 'error'); });
 }
 
 // 简单的 Markdown → HTML 转换（用于编辑时还原）
@@ -1542,7 +1542,7 @@ function confirmDelete() {
     method: 'DELETE',
     headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      message: '🗑️ 删除文章：' + deletingFilename.replace('.md', ''),
+      message: '删除文章：' + deletingFilename.replace('.md', ''),
       sha: deletingSha,
       branch: CONFIG.branch
     })
@@ -1550,14 +1550,14 @@ function confirmDelete() {
   .then(function(r) { return r.json(); })
   .then(function(data) {
     if (data.content === undefined || data.commit) {
-      setStatus('✅ 文章已删除，等待 Actions 部署...', 'success');
+      setStatus('文章已删除，等待 Actions 部署...', 'success');
       closeModal('delete-modal');
       refreshPostList();
     } else {
-      setStatus('❌ 删除失败: ' + (data.message || ''), 'error');
+      setStatus('删除失败: ' + (data.message || ''), 'error');
     }
   })
-  .catch(function(err) { setStatus('❌ 网络错误: ' + err.message, 'error'); })
+  .catch(function(err) { setStatus('网络错误: ' + err.message, 'error'); })
   .finally(function() { btn.disabled = false; btn.textContent = '确认删除'; });
 }
 
@@ -1592,14 +1592,14 @@ function updateIntroPreview() {
 
 function loadIntro() {
   var token = getToken();
-  if (!token) { document.getElementById('intro-status').textContent = '❌ 请先配置 Token'; return; }
+  if (!token) { document.getElementById('intro-status').textContent = '请先配置 Token'; return; }
   document.getElementById('intro-status').textContent = '⏳ 加载中...';
 
   fetch('https://api.github.com/repos/' + CONFIG.repo + '/contents/source/intro/data.json', {
     headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json' }
   })
   .then(function(r) {
-    if (r.status === 404) { updateIntroPreview(); document.getElementById('intro-status').textContent = 'ℹ️ 暂无数据，编辑后保存即可'; return null; }
+    if (r.status === 404) { updateIntroPreview(); document.getElementById('intro-status').textContent = 'ℹ暂无数据，编辑后保存即可'; return null; }
     return r.json();
   })
   .then(function(data) {
@@ -1608,10 +1608,10 @@ function loadIntro() {
     var content = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
     _introData = JSON.parse(content);
     updateIntroPreview();
-    document.getElementById('intro-status').textContent = '✅ 已加载';
+    document.getElementById('intro-status').textContent = '已加载';
   })
   .catch(function(err) {
-    document.getElementById('intro-status').textContent = '❌ 加载失败: ' + err.message;
+    document.getElementById('intro-status').textContent = '加载失败: ' + err.message;
   });
 }
 
@@ -1662,12 +1662,12 @@ function applyIntroField() {
   }
   updateIntroPreview();
   closeModal('intro-field-modal');
-  document.getElementById('intro-status').textContent = '✏️ 已编辑（未保存）';
+  document.getElementById('intro-status').textContent = '已编辑（未保存）';
 }
 
 function saveIntro() {
   var token = getToken();
-  if (!token) { document.getElementById('intro-status').textContent = '❌ 请先配置 Token'; return; }
+  if (!token) { document.getElementById('intro-status').textContent = '请先配置 Token'; return; }
 
   var json = _introData;
   var content = btoa(unescape(encodeURIComponent(JSON.stringify(json, null, 2))));
@@ -1687,15 +1687,15 @@ function saveIntro() {
   .then(function(data) {
     if (data.content) {
       window._introSha = data.content.sha;
-      document.getElementById('intro-status').textContent = '✅ 已保存！正在触发部署...';
+      document.getElementById('intro-status').textContent = '已保存！正在触发部署...';
       triggerRebuild();
       document.getElementById('intro-save-status').textContent = '部署已触发';
     } else {
-      document.getElementById('intro-status').textContent = '❌ 保存失败: ' + (data.message || '未知错误');
+      document.getElementById('intro-status').textContent = '保存失败: ' + (data.message || '未知错误');
     }
   })
   .catch(function(err) {
-    document.getElementById('intro-status').textContent = '❌ 保存失败: ' + err.message;
+    document.getElementById('intro-status').textContent = '保存失败: ' + err.message;
   });
 }
 
@@ -1706,7 +1706,7 @@ var _editingFriendIndex = -1;
 
 function loadFriendLinks() {
   var token = getToken();
-  if (!token) { document.getElementById('friend-status').textContent = '❌ 请先配置 Token'; return; }
+  if (!token) { document.getElementById('friend-status').textContent = '请先配置 Token'; return; }
   document.getElementById('friend-status').textContent = '⏳ 加载中...';
 
   fetch('https://api.github.com/repos/' + CONFIG.repo + '/contents/source/friend/data.json', {
@@ -1718,7 +1718,7 @@ function loadFriendLinks() {
       _friendSha = null;
       renderFriendList();
       document.getElementById('friend-description').value = _friendData.description;
-      document.getElementById('friend-status').textContent = 'ℹ️ 暂无数据，添加友链后保存即可';
+      document.getElementById('friend-status').textContent = 'ℹ暂无数据，添加友链后保存即可';
       return null;
     }
     return r.json();
@@ -1730,10 +1730,10 @@ function loadFriendLinks() {
     _friendData = JSON.parse(content);
     document.getElementById('friend-description').value = _friendData.description || '';
     renderFriendList();
-    document.getElementById('friend-status').textContent = '✅ 已加载';
+    document.getElementById('friend-status').textContent = '已加载';
   })
   .catch(function(err) {
-    document.getElementById('friend-status').textContent = '❌ 加载失败: ' + err.message;
+    document.getElementById('friend-status').textContent = '加载失败: ' + err.message;
   });
 }
 
@@ -1749,7 +1749,7 @@ function renderFriendList() {
   }
 
   if (links.length === 0) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">🔗</div><div>还没有友链，点下方按钮添加</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>还没有友链，点下方按钮添加</div></div>';
     return;
   }
 
@@ -1765,8 +1765,8 @@ function renderFriendList() {
       + (link.description ? '<span>' + escapeHtml(link.description) + '</span>' : '')
       + '</div></div></div>'
       + '<div class="post-actions">'
-      + '<button class="btn btn-sm btn-secondary" onclick="editFriendLink(' + i + ')">✏️ 编辑</button>'
-      + '<button class="btn btn-sm btn-danger" onclick="deleteFriendLink(' + i + ')">🗑️ 删除</button>'
+      + '<button class="btn btn-sm btn-secondary" onclick="editFriendLink(' + i + ')">编辑</button>'
+      + '<button class="btn btn-sm btn-danger" onclick="deleteFriendLink(' + i + ')">删除</button>'
       + '</div></div>';
   });
   container.innerHTML = html;
@@ -1826,7 +1826,7 @@ function confirmFriendLink() {
 
   closeModal('friend-modal');
   renderFriendList();
-  document.getElementById('friend-status').textContent = '✏️ 已编辑（未保存）';
+  document.getElementById('friend-status').textContent = '已编辑（未保存）';
   document.getElementById('friend-description').value = _friendData.description || '';
 }
 
@@ -1834,12 +1834,12 @@ function deleteFriendLink(index) {
   if (!confirm('确定删除「' + _friendData.links[index].name + '」吗？')) return;
   _friendData.links.splice(index, 1);
   renderFriendList();
-  document.getElementById('friend-status').textContent = '✏️ 已删除（未保存）';
+  document.getElementById('friend-status').textContent = '已删除（未保存）';
 }
 
 function saveFriendLinks() {
   var token = getToken();
-  if (!token) { document.getElementById('friend-status').textContent = '❌ 请先配置 Token'; return; }
+  if (!token) { document.getElementById('friend-status').textContent = '请先配置 Token'; return; }
 
   _friendData.description = document.getElementById('friend-description').value.trim() || '';
 
@@ -1861,17 +1861,17 @@ function saveFriendLinks() {
   .then(function(data) {
     if (data.content) {
       _friendSha = data.content.sha;
-      document.getElementById('friend-status').textContent = '✅ 已保存！1-2分钟后 /friend/ 生效';
-      document.getElementById('friend-save-status').textContent = '✅ 已保存';
+      document.getElementById('friend-status').textContent = '已保存！1-2分钟后 /friend/ 生效';
+      document.getElementById('friend-save-status').textContent = '已保存';
       document.getElementById('friend-save-status').textContent = '⏳ 触发部署...';
       triggerRebuild();
-      setTimeout(function() { document.getElementById('friend-save-status').textContent = '✅ 已保存，部署中'; }, 1500);
+      setTimeout(function() { document.getElementById('friend-save-status').textContent = '已保存，部署中'; }, 1500);
     } else {
-      document.getElementById('friend-status').textContent = '❌ 保存失败: ' + (data.message || '未知错误');
+      document.getElementById('friend-status').textContent = '保存失败: ' + (data.message || '未知错误');
     }
   })
   .catch(function(err) {
-    document.getElementById('friend-status').textContent = '❌ 保存失败: ' + err.message;
+    document.getElementById('friend-status').textContent = '保存失败: ' + err.message;
   });
 }
 
@@ -1896,7 +1896,7 @@ function loadAllComments() {
   var token = localStorage.getItem('gh_token');
 
   if (!token) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">⚠️</div><div>请先在"设置"中配置 GitHub Token</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>请先在"设置"中配置 GitHub Token</div></div>';
     return;
   }
 
@@ -1906,7 +1906,7 @@ function loadAllComments() {
   })
   .then(function(r) {
     if (r.status === 404) {
-      container.innerHTML = '<div class="post-list-empty"><div class="emoji">💬</div><div>暂无评论</div></div>';
+      container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>暂无评论</div></div>';
       return null;
     }
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1914,7 +1914,7 @@ function loadAllComments() {
   })
   .then(function(files) {
     if (!files || files.length === 0) {
-      container.innerHTML = '<div class="post-list-empty"><div class="emoji">💬</div><div>暂无评论</div></div>';
+      container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>暂无评论</div></div>';
       return;
     }
     // 并发加载每个评论文件
@@ -1932,11 +1932,11 @@ function loadAllComments() {
 
     return Promise.all(promises).then(function() {
       renderAllComments(container);
-      if (status) status.textContent = '✅ 已加载 ' + Object.keys(_commentsData).length + ' 个文件';
+      if (status) status.textContent = '已加载 ' + Object.keys(_commentsData).length + ' 个文件';
     });
   })
   .catch(function(err) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">❌</div><div>加载失败: ' + escapeHtml(err.message) + '</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>加载失败: ' + escapeHtml(err.message) + '</div></div>';
   });
 }
 
@@ -1951,7 +1951,7 @@ function renderAllComments(container) {
     if (item.comments.length > 0) {
       html += '<div style="margin-bottom:16px;border:1px solid #e8e0f0;border-radius:10px;overflow:hidden">';
       html += '  <div style="padding:10px 14px;background:#faf5ff;font-size:13px;font-weight:600;color:#7c3aed;display:flex;justify-content:space-between;align-items:center">';
-      html += '    <span>📄 ' + escapeHtml(pathName) + '</span>';
+      html += '    <span>' + escapeHtml(pathName) + '</span>';
       html += '    <span style="font-weight:400;color:#999;font-size:12px">' + item.comments.length + ' 条</span>';
       html += '  </div>';
       item.comments.forEach(function(c) {
@@ -1960,7 +1960,7 @@ function renderAllComments(container) {
         html += '    <div style="font-size:13px;font-weight:700;color:#7c3aed;min-width:50px">' + escapeHtml(c.name || '匿名') + '</div>';
         html += '    <div style="flex:1;font-size:13px;color:#555;line-height:1.5">' + escapeHtml(c.content) + '</div>';
         html += '    <div style="font-size:11px;color:#bbb;white-space:nowrap">' + (c.date || '').slice(0, 10) + '</div>';
-        html += '    <button onclick="deleteComment(\'' + escapeHtml(fileName) + '\',\'' + escapeHtml(c.id) + '\')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:13px;padding:2px 6px">🗑️</button>';
+        html += '    <button onclick="deleteComment(\'' + escapeHtml(fileName) + '\',\'' + escapeHtml(c.id) + '\')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:13px;padding:2px 6px"></button>';
         html += '  </div>';
       });
       html += '</div>';
@@ -1968,7 +1968,7 @@ function renderAllComments(container) {
   });
 
   if (total === 0) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">💬</div><div>暂无评论</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>暂无评论</div></div>';
   } else {
     container.innerHTML = '<div style="margin-bottom:12px;font-size:13px;color:#888">共 ' + total + ' 条评论</div>' + html;
   }
@@ -2008,7 +2008,7 @@ function confirmDeleteComment() {
     method: 'PUT',
     headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      message: '🗑️ 删除评论: ' + fileName,
+      message: '删除评论: ' + fileName,
       content: btoa(unescape(encodeURIComponent(newContent))),
       sha: item.sha,
       branch: CONFIG.branch
@@ -2044,7 +2044,7 @@ function loadMusicConfig() {
   var token = localStorage.getItem('gh_token');
 
   if (!token) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">⚠️</div><div>请先在"设置"中配置 GitHub Token</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>请先在"设置"中配置 GitHub Token</div></div>';
     return;
   }
 
@@ -2065,7 +2065,7 @@ function loadMusicConfig() {
     loadMusicSettings();
   })
   .catch(function(err) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">❌</div><div>加载失败: ' + escapeHtml(err.message) + '</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>加载失败: ' + escapeHtml(err.message) + '</div></div>';
   });
 }
 
@@ -2145,7 +2145,7 @@ function renderMusicList(container) {
   if (countEl) countEl.textContent = audio.length;
 
   if (audio.length === 0) {
-    container.innerHTML = '<div class="post-list-empty"><div class="emoji">🎵</div><div>还没有歌曲，点下方按钮添加</div></div>';
+    container.innerHTML = '<div class="post-list-empty"><div class="emoji"></div><div>还没有歌曲，点下方按钮添加</div></div>';
     return;
   }
 
@@ -2158,8 +2158,8 @@ function renderMusicList(container) {
     html += '    <div style="font-size:12px;color:#999;margin-top:2px">' + escapeHtml(song.artist || '—') + '</div>';
     html += '  </div>';
     html += '  <span style="font-size:11px;color:#bbb;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escapeHtml(song.url || '').replace('/music/', '') + '</span>';
-    html += '  <button onclick="editMusicSong(' + idx + ')" style="background:none;border:none;color:#7c3aed;cursor:pointer;font-size:13px;padding:4px 6px">✏️</button>';
-    html += '  <button onclick="deleteMusicSong(' + idx + ')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:13px;padding:4px 6px">🗑️</button>';
+    html += '  <button onclick="editMusicSong(' + idx + ')" style="background:none;border:none;color:#7c3aed;cursor:pointer;font-size:13px;padding:4px 6px"></button>';
+    html += '  <button onclick="deleteMusicSong(' + idx + ')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:13px;padding:4px 6px"></button>';
     html += '</div>';
   });
 
@@ -2193,7 +2193,7 @@ function deleteMusicSong(idx) {
   _musicConfig.audio.splice(idx, 1);
   var container = document.getElementById('music-list');
   renderMusicList(container);
-  document.getElementById('music-save-status').textContent = '⚠️ 未保存的更改';
+  document.getElementById('music-save-status').textContent = '未保存的更改';
 }
 
 function confirmMusicSong() {
@@ -2218,7 +2218,7 @@ function confirmMusicSong() {
   closeModal('music-modal');
   var container = document.getElementById('music-list');
   renderMusicList(container);
-  document.getElementById('music-save-status').textContent = '⚠️ 未保存的更改';
+  document.getElementById('music-save-status').textContent = '未保存的更改';
 }
 
 function saveMusicConfig() {
@@ -2297,7 +2297,7 @@ function saveMusicConfig() {
       method: 'PUT',
       headers: { 'Authorization': 'token ' + token, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: '🎵 更新播放器配置',
+        message: '更新播放器配置',
         content: btoa(unescape(encodeURIComponent(newContent))),
         sha: data.sha,
         branch: CONFIG.branch
@@ -2308,17 +2308,17 @@ function saveMusicConfig() {
   .then(function(result) {
     if (result.content && result.content.sha) {
       _musicSha = result.content.sha;
-      status.textContent = '✅ 保存成功！正在触发部署...';
+      status.textContent = '保存成功！正在触发部署...';
       status.style.color = '#059669';
       triggerRebuild();
       document.getElementById('music-after-save').style.display = 'block';
     } else {
-      status.textContent = '❌ 保存失败: ' + (result.message || '未知错误');
+      status.textContent = '保存失败: ' + (result.message || '未知错误');
       status.style.color = '#ef4444';
     }
   })
   .catch(function(err) {
-    status.textContent = '❌ 保存失败: ' + err.message;
+    status.textContent = '保存失败: ' + err.message;
     status.style.color = '#ef4444';
   });
 }
@@ -2339,18 +2339,18 @@ function triggerMusicRebuild() {
   })
   .then(function(r) {
     if (r.status === 204) {
-      status.textContent = '✅ 已触发，构建约需1-2分钟';
+      status.textContent = '已触发，构建约需1-2分钟';
       status.style.color = '#059669';
-      btn.textContent = '✅ 已触发';
+      btn.textContent = '已触发';
     } else {
-      status.textContent = '⚠️ 触发失败 (HTTP ' + r.status + ')，构建将自动在下次 push 时运行';
+      status.textContent = '触发失败 (HTTP ' + r.status + ')，构建将自动在下次 push 时运行';
       status.style.color = '#92400e';
       btn.textContent = '重试';
       btn.disabled = false;
     }
   })
   .catch(function() {
-    status.textContent = '⚠️ 网络错误，构建将自动在下次 push 时运行';
+    status.textContent = '网络错误，构建将自动在下次 push 时运行';
     status.style.color = '#92400e';
     btn.textContent = '重试';
     btn.disabled = false;
@@ -2363,7 +2363,7 @@ var _statsTimer = null;
 function loadStats() {
   var el = document.getElementById('stats-content');
   if (!el) return;
-  el.innerHTML = '<div class="stat-loading">📡 获取数据中...</div>';
+  el.innerHTML = '<div class="stat-loading">获取数据中...</div>';
 
   // 清除旧定时器
   if (_statsTimer) clearInterval(_statsTimer);
@@ -2395,7 +2395,7 @@ function loadStats() {
     _statsTimer = setInterval(function() { loadStats(); }, 30000);
   })
   .catch(function(err) {
-    el.innerHTML = '<div class="stat-error">❌ 加载失败: ' + err.message + '</div>';
+    el.innerHTML = '<div class="stat-error">加载失败: ' + err.message + '</div>';
   });
 }
 
@@ -2404,10 +2404,10 @@ function fmtCount(n) { if (!n) return '0'; if (n > 1000) return (n/1000).toFixed
 // ── 服务器状态检测 ──
 function checkServerStatus() {
   var targets = [
-    { id: 'blog', name: '🌐 博客站点', url: 'https://yileina.cyou' },
-    { id: 'github', name: '🐙 GitHub API', url: 'https://api.github.com', checkRate: true },
-    { id: 'upyun', name: '☁️ 又拍云CDN', url: 'http://yileina.cyou', http: true },
-    { id: 'ghpages', name: '📄 GitHub Pages', url: 'https://yilienan.github.io/friend/' }
+    { id: 'blog', name: '博客站点', url: 'https://yileina.cyou' },
+    { id: 'github', name: 'GitHub API', url: 'https://api.github.com', checkRate: true },
+    { id: 'upyun', name: '又拍云CDN', url: 'http://yileina.cyou', http: true },
+    { id: 'ghpages', name: 'GitHub Pages', url: 'https://yilienan.github.io/friend/' }
   ];
 
   // 额外获取 GitHub 速率限制
@@ -2444,7 +2444,7 @@ function checkServerStatus() {
     return ratePromise.then(function(rate) {
       if (rate && rate.rate) {
         results.push({
-          id: 'rate', name: '📊 GitHub API 限额',
+          id: 'rate', name: 'GitHub API 限额',
           status: rate.rate.remaining > 10 ? 'ok' : 'warn',
           limit: rate.rate.limit,
           remaining: rate.rate.remaining,
@@ -2516,7 +2516,7 @@ function renderStats(el, db, repo, commits, upyun, servers, visitors) {
   var html = '';
 
   // ── 服务器状态 ──
-  html += '<div class="stats-section-title">🖥️ 服务器状态 <span style="font-size:11px;color:#999;font-weight:400">自动刷新中</span></div>';
+  html += '<div class="stats-section-title">服务器状态 <span style="font-size:11px;color:#999;font-weight:400">自动刷新中</span></div>';
   html += '<div class="stats-grid">';
   if (servers) {
     servers.forEach(function(s) {
@@ -2534,12 +2534,12 @@ function renderStats(el, db, repo, commits, upyun, servers, visitors) {
         if (s.reset) {
           var resetDate = new Date(s.reset * 1000);
           var mins = Math.round((resetDate - new Date()) / 60000);
-          html += '  <div style="font-size:11px;color:#bbb;margin-top:2px">⏱️ 重置时间: ' + (mins > 0 ? mins + '分钟后' : '即将重置') + '</div>';
+          html += '  <div style="font-size:11px;color:#bbb;margin-top:2px">⏱重置时间: ' + (mins > 0 ? mins + '分钟后' : '即将重置') + '</div>';
         }
         html += '</div>';
         return;
       }
-      var statusIcon = s.status === 'ok' ? '✅' : '❌';
+      var statusIcon = s.status === 'ok' ? '' : '';
       var statusClass = s.status === 'ok' ? '#059669' : '#ef4444';
       var statusText = s.status === 'ok' ? '正常运行' : '无法访问';
       html += '<div class="stat-card" style="padding:14px">';
@@ -2556,14 +2556,14 @@ function renderStats(el, db, repo, commits, upyun, servers, visitors) {
 
   // ── 又拍云存储用量 ──
   if (upyun && upyun.storage) {
-    html += '<div class="stats-section-title">☁️ 又拍云存储</div>';
+    html += '<div class="stats-section-title">又拍云存储</div>';
     html += '<div class="stats-grid">';
     var s = upyun.storage;
     var usedPct = s.total ? Math.round((s.used / s.total) * 100) : 0;
     var barColor = usedPct > 80 ? '#ef4444' : usedPct > 50 ? '#f59e0b' : '#059669';
     html += '<div class="stat-card stat-wide" style="text-align:left;padding:14px 18px">';
     html += '  <div style="display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:6px">';
-    html += '    <span>📦 已用 ' + s.usedMB + 'MB</span>';
+    html += '    <span>已用 ' + s.usedMB + 'MB</span>';
     if (s.total) html += '    <span>限额 ' + Math.round(s.total/1024/1024) + 'MB</span>';
     html += '  </div>';
     if (s.total) {
@@ -2578,18 +2578,18 @@ function renderStats(el, db, repo, commits, upyun, servers, visitors) {
   }
 
   // ── 访客统计 ──
-  html += '<div class="stats-section-title">👥 访客统计</div>';
+  html += '<div class="stats-section-title">访客统计</div>';
   html += '<div class="stats-grid">';
-  html += '  <div class="stat-card"><div class="num" id="visitor-today">' + (visitors ? visitors.today : 0) + '</div><div class="label">📅 今日访客</div></div>';
-  html += '  <div class="stat-card"><div class="num" id="visitor-total">' + (visitors ? visitors.total : 0) + '</div><div class="label">📊 累计访问</div></div>';
-  html += '  <div class="stat-card"><div class="num">' + postFiles.length + '</div><div class="label">📄 文章总数</div></div>';
-  html += '  <div class="stat-card"><div class="num">' + Object.keys(categories).length + '</div><div class="label">📂 分类</div></div>';
-  if (repo) html += '  <div class="stat-card"><div class="num">' + fmtCount(repo.stargazers_count) + '</div><div class="label">⭐ GitHub Stars</div></div>';
+  html += '  <div class="stat-card"><div class="num" id="visitor-today">' + (visitors ? visitors.today : 0) + '</div><div class="label">今日访客</div></div>';
+  html += '  <div class="stat-card"><div class="num" id="visitor-total">' + (visitors ? visitors.total : 0) + '</div><div class="label">累计访问</div></div>';
+  html += '  <div class="stat-card"><div class="num">' + postFiles.length + '</div><div class="label">文章总数</div></div>';
+  html += '  <div class="stat-card"><div class="num">' + Object.keys(categories).length + '</div><div class="label">分类</div></div>';
+  if (repo) html += '  <div class="stat-card"><div class="num">' + fmtCount(repo.stargazers_count) + '</div><div class="label">GitHub Stars</div></div>';
   html += '</div>';
 
   // ── 最近访问 ──
   if (visitors && visitors.recent && visitors.recent.length > 0) {
-    html += '<div class="stats-section-title">🕐 最近访问</div>';
+    html += '<div class="stats-section-title">最近访问</div>';
     html += '<div class="stat-card stat-wide" style="text-align:left;padding:0">';
     html += '<table class="stat-table">';
     visitors.recent.forEach(function(v) {
@@ -2604,12 +2604,12 @@ function renderStats(el, db, repo, commits, upyun, servers, visitors) {
   }
 
   // ── 最近提交 ──
-  html += '<div class="stats-section-title">🔄 最近提交</div>';
+  html += '<div class="stats-section-title">最近提交</div>';
   html += '<div class="stats-grid">';
   html += '<div class="stat-card stat-wide" style="text-align:left">';
   if (lastCommitMsg) {
     html += '<div style="font-size:14px;font-weight:500;color:#1e1b4b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escapeHtml(lastCommitMsg) + '</div>';
-    html += '<div style="font-size:12px;color:#888;margin-top:4px">🕐 ' + fmtDate(lastCommitTime) + '</div>';
+    html += '<div style="font-size:12px;color:#888;margin-top:4px">' + fmtDate(lastCommitTime) + '</div>';
   } else {
     html += '<div style="color:#999">暂无提交记录</div>';
   }
@@ -2618,36 +2618,36 @@ function renderStats(el, db, repo, commits, upyun, servers, visitors) {
 
   // ── GitHub 仓库信息 ──
   if (repo) {
-    html += '<div class="stats-section-title">📦 GitHub 仓库</div>';
+    html += '<div class="stats-section-title">GitHub 仓库</div>';
     html += '<div class="stat-card stat-wide" style="text-align:left;padding:16px">';
     html += '<table class="stat-table">';
-    html += '<tr><td>⭐ Stars</td><td>' + fmtCount(repo.stargazers_count) + '</td></tr>';
-    html += '<tr><td>🍴 Forks</td><td>' + fmtCount(repo.forks_count) + '</td></tr>';
-    html += '<tr><td>👁️ Watch</td><td>' + fmtCount(repo.subscribers_count) + '</td></tr>';
-    html += '<tr><td>🐛 Open Issues</td><td>' + fmtCount(repo.open_issues_count) + '</td></tr>';
-    html += '<tr><td>📏 大小</td><td>' + (repo.size ? (repo.size/1024).toFixed(1) + ' MB' : '--') + '</td></tr>';
-    html += '<tr><td>📅 创建</td><td>' + (repo.created_at ? repo.created_at.split('T')[0] : '--') + '</td></tr>';
-    html += '<tr><td>🔄 最后更新</td><td>' + fmtDate(repo.updated_at) + '</td></tr>';
-    html += '<tr><td>📌 默认分支</td><td>' + (repo.default_branch || '--') + '</td></tr>';
+    html += '<tr><td>Stars</td><td>' + fmtCount(repo.stargazers_count) + '</td></tr>';
+    html += '<tr><td>Forks</td><td>' + fmtCount(repo.forks_count) + '</td></tr>';
+    html += '<tr><td>Watch</td><td>' + fmtCount(repo.subscribers_count) + '</td></tr>';
+    html += '<tr><td>Open Issues</td><td>' + fmtCount(repo.open_issues_count) + '</td></tr>';
+    html += '<tr><td>大小</td><td>' + (repo.size ? (repo.size/1024).toFixed(1) + ' MB' : '--') + '</td></tr>';
+    html += '<tr><td>创建</td><td>' + (repo.created_at ? repo.created_at.split('T')[0] : '--') + '</td></tr>';
+    html += '<tr><td>最后更新</td><td>' + fmtDate(repo.updated_at) + '</td></tr>';
+    html += '<tr><td>默认分支</td><td>' + (repo.default_branch || '--') + '</td></tr>';
     html += '</table>';
     html += '</div>';
   }
 
   // ── 文章列表 ──
   if (postFiles.length > 0) {
-    html += '<div class="stats-section-title">📄 文章列表</div>';
+    html += '<div class="stats-section-title">文章列表</div>';
     html += '<div class="stat-card stat-wide" style="text-align:left;padding:0">';
     html += '<table class="stat-table">';
     var sorted = postFiles.slice().sort();
     for (var i = 0; i < sorted.length; i++) {
       var name = sorted[i].replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '');
-      html += '<tr><td style="padding:10px 12px">📄 ' + escapeHtml(name) + '</td></tr>';
+      html += '<tr><td style="padding:10px 12px">' + escapeHtml(name) + '</td></tr>';
     }
     html += '</table>';
     html += '</div>';
   }
 
-  html += '<div style="text-align:center;font-size:11px;color:#bbb;margin-top:12px;padding:8px">🔄 每 30 秒自动刷新 · 数据来自 GitHub API + 不蒜子</div>';
+  html += '<div style="text-align:center;font-size:11px;color:#bbb;margin-top:12px;padding:8px">每 30 秒自动刷新 · 数据来自 GitHub API + 不蒜子</div>';
 
   el.innerHTML = html;
 }

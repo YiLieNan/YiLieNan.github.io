@@ -4,66 +4,6 @@
 
 /* ---- 1. 顶部导航栏（放在顶栏下方，圆角矩形） ---- */
 @media screen and (max-width: 767px) {
-  #mobile-tab-bar {
-    position: fixed;
-    left: 8px;
-    right: 8px;
-    z-index: 999;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    height: 46px;
-    background: var(--color-header-background, rgba(255,255,255,0.95));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    border-radius: 12px;
-    padding: 0 4px;
-  }
-
-  [data-theme='dark'] #mobile-tab-bar {
-    background: rgba(33,37,43,0.95);
-    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
-  }
-
-  #mobile-tab-bar .tab-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
-    padding: 2px 2px;
-    text-decoration: none;
-    color: var(--grey-9, #888);
-    font-size: 9px;
-    transition: color 0.2s;
-    -webkit-tap-highlight-color: transparent;
-    cursor: var(--cursor-pointer, pointer);
-  }
-
-  #mobile-tab-bar .tab-item .tab-icon {
-    font-size: 18px;
-    margin-bottom: 1px;
-    line-height: 1;
-  }
-
-  #mobile-tab-bar .tab-item .tab-label {
-    line-height: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 100%;
-  }
-
-  #mobile-tab-bar .tab-item.active,
-  #mobile-tab-bar .tab-item:active {
-    color: var(--red-1, #e74c3c);
-  }
-
-  /* APlayer 不受影响（Tab Bar在顶部，播放器在底部） */
-
-  /* 返回顶部按钮 */
   #back-to-top {
     position: fixed;
     bottom: 20px;
@@ -147,7 +87,7 @@
 
 /* 桌面端隐藏移动端专属元素 */
 @media screen and (min-width: 768px) {
-  #mobile-tab-bar, #back-to-top { display: none !important; }
+  #back-to-top { display: none !important; }
 }
 
 /* ========================

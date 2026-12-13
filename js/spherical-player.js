@@ -10,6 +10,18 @@
   ]
   if(!SONGS.length) return
 
+  // 控制按钮图标（内联 SVG，不使用 emoji）
+  var ICON = {
+    play:'<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 4.5v15l12-7.5z"/></svg>',
+    pause:'<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6.5" y="4.5" width="4" height="15" rx="1"/><rect x="13.5" y="4.5" width="4" height="15" rx="1"/></svg>',
+    prev:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 9 12l10 7z"/><path d="M5 5v14"/></svg>',
+    next:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z"/><path d="M19 5v14"/></svg>',
+    shuffle:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>',
+    repeat:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 21 6.5l-4 4M3 11.5v-1a4 4 0 0 1 4-4h14M7 21.5 3 17.5l4-4M21 12.5v1a4 4 0 0 1-4 4H3"/></svg>',
+    list:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.2 6h.01M4.2 12h.01M4.2 18h.01"/></svg>',
+    vol:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2.5v6H6l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+  };
+
   var audio = new Audio()
   audio.style.display = 'none'
   document.body.appendChild(audio)
@@ -58,15 +70,15 @@
       '</div>' +
       '<!-- 控制按钮 -->' +
       '<div style="display:flex;align-items:center;justify-content:center;gap:18px;padding:4px 12px 8px">' +
-        '<button class="spb" id="sp-shuffle" style="font-size:13px;color:#999">🔁</button>' +
-        '<button class="spb" id="sp-prev" style="font-size:16px;color:#666">⏮</button>' +
-        '<button id="sp-playbtn" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:none;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(124,58,237,0.3)">▶</button>' +
-        '<button class="spb" id="sp-next" style="font-size:16px;color:#666">⏭</button>' +
-        '<button class="spb" id="sp-listbtn" style="font-size:13px;color:#999">📋</button>' +
+        '<button class="spb" id="sp-shuffle" style="font-size:13px;color:#999;line-height:0">' + ICON.repeat + '</button>' +
+        '<button class="spb" id="sp-prev" style="font-size:16px;color:#666;line-height:0">' + ICON.prev + '</button>' +
+        '<button id="sp-playbtn" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(124,58,237,0.3)">' + ICON.play + '</button>' +
+        '<button class="spb" id="sp-next" style="font-size:16px;color:#666;line-height:0">' + ICON.next + '</button>' +
+        '<button class="spb" id="sp-listbtn" style="font-size:13px;color:#999;line-height:0">' + ICON.list + '</button>' +
       '</div>' +
       '<!-- 音量 -->' +
       '<div style="padding:0 16px 10px;display:flex;align-items:center;gap:6px">' +
-        '<span style="font-size:11px;color:#bbb">🔊</span>' +
+        '<span style="font-size:11px;color:#bbb;line-height:0">' + ICON.vol + '</span>' +
         '<input type="range" id="sp-vol" min="0" max="1" step="0.05" value="'+audio.volume+'" style="flex:1;height:3px;accent-color:#7c3aed;cursor:pointer">' +
       '</div>' +
       '<!-- 列表 -->' +
@@ -119,7 +131,7 @@
     var s=SONGS[state.idx]
     if($('sp-t'))$('sp-t').textContent=s?s.name:'--'
     if($('sp-a'))$('sp-a').textContent=s?s.artist:'--'
-    if(playBtn)playBtn.innerHTML=state.playing?'⏸':'▶'
+    if(playBtn)playBtn.innerHTML=state.playing?ICON.pause:ICON.play
     if(bar)bar.style.width=(audio.duration?audio.currentTime/audio.duration*100:0)+'%'
     if($('sp-t1'))$('sp-t1').textContent=fmt(audio.currentTime)
     if($('sp-t2'))$('sp-t2').textContent=fmt(audio.duration)
@@ -208,7 +220,7 @@
   playBtn.onclick=function(){state.playing?stop():go()}
   $('sp-next').onclick=function(){load((state.idx+1)%SONGS.length);go()}
   $('sp-prev').onclick=function(){load((state.idx-1+SONGS.length)%SONGS.length);go()}
-  $('sp-shuffle').onclick=function(){this.textContent=this.textContent==='🔁'?'🔀':'🔁'}
+  $('sp-shuffle').onclick=function(){this.dataset.mode=this.dataset.mode==='shuffle'?'repeat':'shuffle';this.innerHTML=this.dataset.mode==='shuffle'?ICON.shuffle:ICON.repeat}
   $('sp-listbtn').onclick=function(){
     var d=listEl.style.display
     listEl.style.display=d==='block'?'none':'block'
@@ -220,7 +232,7 @@
             '<div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+s.name+'</div>'+
             '<div style="font-size:11px;color:#999">'+s.artist+'</div>'+
           '</div>'+
-          (i===state.idx&&state.playing?'<span style="color:#7c3aed;font-size:10px">▶</span>':'')+
+          (i===state.idx&&state.playing?'<span style="color:#7c3aed;display:inline-flex;vertical-align:-1px;margin-right:3px"><svg viewBox="0 0 24 24" width="9" height="9" fill="currentColor"><path d="M8 4.5v15l12-7.5z"/></svg></span>':'')+
         '</div>'
       }).join('')
     }

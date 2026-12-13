@@ -157,12 +157,12 @@
   function renderCommentSection(container, comments) {
     if (!container) return;
 
-    var titleHtml = '<div class="comments-title">💬 评论</div>';
+    var titleHtml = '<div class="comments-title">评论</div>';
 
     // 评论列表
     var listHtml = '';
     if (comments.length === 0) {
-      listHtml += '<div class="comments-empty">还没有评论，来写第一条吧 ✨</div>';
+      listHtml += '<div class="comments-empty">还没有评论，来写第一条吧</div>';
     } else {
       listHtml += '<div class="comments-count">共 ' + comments.length + ' 条评论</div>';
       var sorted = comments.slice().sort(function(a, b) {
@@ -231,7 +231,7 @@
         try {
           var result = await submitComment(name, content);
           // 成功
-          statusEl.textContent = '✅ 评论已提交！';
+          statusEl.textContent = '评论已提交！';
           statusEl.className = 'comment-status success';
           if (nameInput) nameInput.value = '';
           if (contentInput) contentInput.value = '';
@@ -240,7 +240,7 @@
           var listContainer = document.getElementById('comments-list-container');
           if (listContainer) renderCommentSection(listContainer, _comments);
         } catch(err) {
-          statusEl.textContent = '❌ ' + err.message;
+          statusEl.textContent = err.message;
           statusEl.className = 'comment-status error';
         } finally {
           btn.disabled = false;

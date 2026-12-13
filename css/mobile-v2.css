@@ -1,94 +1,18 @@
 /* ============================================================
-   手机端 v2（2026-12-13）
-   目标：修好底部导航（此前因插入异常整个失效）、首屏加信息玻璃卡、
-        卡片精修、整体更精致不"干巴"。
+   手机端 v2（2026-12-13 修订）
+   首屏信息玻璃卡 + 卡片精修 + 动效减负。
+   底部导航已按站长要求移除（不保留任何相关样式）。
    只在 ≤767px 生效，桌面端零影响。
    ============================================================ */
 
 @media screen and (max-width: 767px) {
-  /* ---------- 1. 底部导航（玻璃胶囊，5 项，拇指区） ---------- */
-  #mobile-tab-bar {
-    position: fixed !important;
-    left: 10px !important;
-    right: 10px !important;
-    top: auto !important;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
-    height: 56px !important;
-    padding: 0 6px !important;
-    z-index: 999 !important;
-    display: flex !important;
-    align-items: center;
-    justify-content: space-around;
-    border-radius: 18px !important;
-    background: rgba(255, 255, 255, 0.72) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow: 0 8px 30px rgba(20, 25, 50, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-
-  html[data-theme='dark'] #mobile-tab-bar {
-    background: rgba(30, 32, 42, 0.72) !important;
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-
-  #mobile-tab-bar .tab-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
-    padding: 6px 2px;
-    gap: 2px;
-    text-decoration: none;
-    color: #6b6b76;
-    font-size: 10px;
-    position: relative;
-    -webkit-tap-highlight-color: transparent;
-    transition: color 0.18s ease;
-  }
-
-  html[data-theme='dark'] #mobile-tab-bar .tab-item { color: #9a9aa6; }
-
-  #mobile-tab-bar .tab-item .tab-icon { font-size: 19px; line-height: 1; }
-  #mobile-tab-bar .tab-item .tab-label { line-height: 1; }
-
-  #mobile-tab-bar .tab-item.active {
-    color: #d63031;
-    font-weight: 600;
-  }
-
-  html[data-theme='dark'] #mobile-tab-bar .tab-item.active { color: #f0736f; }
-
-  #mobile-tab-bar .tab-item.active::after {
-    content: '';
-    position: absolute;
-    bottom: 1px;
-    width: 14px;
-    height: 3px;
-    border-radius: 2px;
-    background: currentColor;
-    opacity: 0.85;
-  }
-
-  /* 内容留出底栏高度，避免最后一块被遮住 */
-  body { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-
-  /* 返回顶部：抬到底栏上方 */
-  #back-to-top {
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
-    right: 14px !important;
-  }
-
-  /* ---------- 2. 首屏信息玻璃卡（压在头图底边） ---------- */
+  /* ---------- 1. 首屏信息玻璃卡（压在头图底边） ---------- */
   .m-hero-card {
     margin: -30px 12px 18px;
     position: relative;
     z-index: 6;
     border-radius: 18px;
-    padding: 14px 16px;
+    padding: 14px 18px;
     background: rgba(255, 255, 255, 0.68);
     -webkit-backdrop-filter: blur(20px) saturate(170%);
     backdrop-filter: blur(20px) saturate(170%);
@@ -96,8 +20,8 @@
     box-shadow: 0 10px 34px rgba(20, 25, 50, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.7);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html[data-theme='dark'] .m-hero-card {
@@ -106,34 +30,25 @@
     box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
-  .m-hero-stats { display: flex; gap: 20px; }
-  .m-hero-stat { display: flex; flex-direction: column; align-items: flex-start; }
+  .m-hero-stats {
+    display: flex;
+    gap: 26px;
+    width: 100%;
+    justify-content: space-around;
+  }
+  .m-hero-stat { display: flex; flex-direction: column; align-items: center; }
   .m-hero-stat b {
-    font-size: 18px;
+    font-size: 19px;
     line-height: 1.1;
     font-weight: 800;
     color: #d63031;
+    font-variant-numeric: tabular-nums;
   }
   html[data-theme='dark'] .m-hero-stat b { color: #f0736f; }
-  .m-hero-stat span { font-size: 11px; color: #6b6b76; margin-top: 2px; }
+  .m-hero-stat span { font-size: 11px; color: #6b6b76; margin-top: 3px; letter-spacing: 0.04em; }
   html[data-theme='dark'] .m-hero-stat span { color: #9a9aa6; }
 
-  .m-hero-scroll {
-    font-size: 11px;
-    color: #8a8a94;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    animation: m-bob 2.2s ease-in-out infinite;
-    white-space: nowrap;
-  }
-
-  @keyframes m-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(3px); }
-  }
-
-  /* ---------- 3. 卡片精修 ---------- */
+  /* ---------- 2. 卡片精修 ---------- */
   .post-wrapper { margin-bottom: 18px !important; }
 
   .post-wrap {
@@ -155,14 +70,11 @@
   }
   .post-meta { opacity: 0.85; }
 
-  /* ---------- 4. 减少动画负担（手机 GPU 弱） ---------- */
-  /* 卡片悬停类效果在触屏无意义，统一关掉过渡开销 */
+  /* ---------- 3. 返回顶部按钮内 SVG 对齐 ---------- */
+  #back-to-top svg { display: block; }
+
+  /* ---------- 4. 触屏无悬停，关掉悬停过渡开销 ---------- */
   .post-wrap, .post-wrapper, .tool-card, .widget-wrap {
     transition: none !important;
   }
-}
-
-/* 系统开了"减少动态效果"：连轻动画也停 */
-@media (prefers-reduced-motion: reduce) {
-  .m-hero-scroll { animation: none !important; }
 }
