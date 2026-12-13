@@ -18,9 +18,12 @@
 
   var playOrder=shuffle(bgList)  // 乱序播放顺序
   var interval=12000,fade=1400,prefetched={}  // 性能：切换间隔 8s->12s
+  // 手机端：首屏只加载 1 张壁纸、不预取（省 ~70KB/次）
+  var isMobile = !!(window.matchMedia && window.matchMedia('(max-width: 767px)').matches)
 
   // 滑动窗口预取：只提前缓存"下一张+再下一张"，不做全量 20MB 后台下载
   function prefetchAhead(orders,i){
+    if(isMobile) return  // 手机端不预取，切换时按需加载
     for(var k=1;k<=1;k++){  // 性能：预取窗口 2->1，首屏少下 1-2 张壁纸
       var src=orders[(i+k)%orders.length]
       if(src && !prefetched[src]){
@@ -36,7 +39,8 @@
     var bg1=document.createElement('div')
     var bg2=document.createElement('div')
     bg1.className='elaina-bg-layer';bg1.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;z-index:-2;pointer-events:none;background:url('+playOrder[0]+') center/cover no-repeat;opacity:1;transition:opacity '+fade+'ms ease'
-    bg2.className='elaina-bg-layer';bg2.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;background:url('+playOrder[1]+') center/cover no-repeat;opacity:0;transition:opacity '+fade+'ms ease'
+    bg2.className='elaina-bg-layer';bg2.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;'+
+      (isMobile ? '' : 'background:url('+playOrder[1]+') center/cover no-repeat;')+'opacity:0;transition:opacity '+fade+'ms ease'
     document.body.insertBefore(bg2,document.body.firstChild)
     document.body.insertBefore(bg1,document.body.firstChild)
     ;[bg1,bg2].forEach(function(b){b.style.transition='transform 0.25s ease-out'})

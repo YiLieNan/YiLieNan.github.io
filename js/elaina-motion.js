@@ -49,7 +49,8 @@
     injectStyle();
 
     /* ① 首页文章卡片逐张浮现（显式初始态 + batch 回调，refresh 后可靠触发） */
-    var cards = document.querySelectorAll('article.post-article');
+    // 手机端跳过卡片浮现（AOS 已有进场动画，两层叠加会掉帧）
+    var cards = window.innerWidth <= 767 ? [] : document.querySelectorAll('article.post-article');
     if (cards.length) {
       gsap.set(cards, { opacity: 0, y: 36 });
       ScrollTrigger.batch(cards, {
