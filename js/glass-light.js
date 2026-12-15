@@ -15,7 +15,8 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var CARD_SEL = '.post-wrap,.article-inner,.sidebar-wrap,.widget-wrap,.blog-comments-card,.tool-card,#header-nav';
-  var MAX_TILT = 3.2;            // 最大倾斜角度(deg)，克制才高级
+  var MAX_TILT = 3.2;            // 小卡片最大倾斜角度(deg)，克制才高级
+  var READ_TILT = 1.0;           // 文章正文大卡的最大倾斜：它是用来读字的，只能微微动
   var PARALLAX = 7;              // 背景视差最大位移(px)
 
   window.__glassLightReady = true; // 诊断标记：脚本已执行
@@ -62,6 +63,10 @@
       resetTilt(currentTilt);
       currentCard = card;
       currentTilt = card ? tiltTarget(card) : null;
+      if (currentTilt) {
+        if (card.matches('.article-inner')) currentTilt.setAttribute('data-glass-read', '1');
+        else currentTilt.removeAttribute('data-glass-read');
+      }
     }
     if (!card) return;
 
@@ -83,10 +88,11 @@
       card.style.setProperty('--py', (py - 0.5).toFixed(3));
     }
 
-    /* 3D 朝向 */
+    /* 3D 朝向：正文大卡减到 1°，阅读时不跟手乱晃 */
     if (currentTilt) {
-      var ry = (px - 0.5) * 2 * MAX_TILT;
-      var rx = (0.5 - py) * 2 * MAX_TILT;
+      var limit = currentTilt.getAttribute('data-glass-read') === '1' ? READ_TILT : MAX_TILT;
+      var ry = (px - 0.5) * 2 * limit;
+      var rx = (0.5 - py) * 2 * limit;
       currentTilt.classList.add('glass-tilt', 'glass-tilting');
       currentTilt.style.transform =
         'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
